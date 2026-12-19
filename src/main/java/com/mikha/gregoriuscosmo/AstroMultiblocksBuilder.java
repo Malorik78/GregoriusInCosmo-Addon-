@@ -39,25 +39,6 @@ import java.nio.charset.StandardCharsets;
 public class AstroMultiblocksBuilder {
     public static GTRecipeType QUASAR_GENERATOR_RECIPES, STELLAR_SPLITTER_RECIPES, NEBULA_CONDENSER_RECIPES, DARK_MATTER_EXTRACTOR_RECIPES, HADRON_COLLIDER_RECIPES, ORBITAL_SIPHON_RECIPES;
     public static MultiblockMachineDefinition QUASAR_GENERATOR, STELLAR_SPLITTER, NEBULA_CONDENSER, DARK_MATTER_EXTRACTOR, HADRON_COLLIDER, ORBITAL_SIPHON, SINGULARITY_STORAGE;
-
-        public static FactoryBlockPattern loadPatternVertical(String path) {
-        try (var is = AstroMultiblocksBuilder.class.getResourceAsStream(path);
-             var br = new java.io.BufferedReader(new java.io.InputStreamReader(is, java.nio.charset.StandardCharsets.UTF_8))) {
-            var pattern = FactoryBlockPattern.start(
-                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.RIGHT,
-                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.UP,
-                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.BACK
-            );
-            String line;
-            while ((line = br.readLine()) != null) {
-                line = line.trim();
-                if (!line.isEmpty()) pattern.aisle(line.split(","));
-            }
-            return pattern;
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to load vertical pattern: " + path, e);
-        }
-    }
     public static FactoryBlockPattern loadPattern(String path) {
         FactoryBlockPattern pat = FactoryBlockPattern.start();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(AstroMultiblocksBuilder.class.getResourceAsStream(path), StandardCharsets.UTF_8))) {
