@@ -55,7 +55,7 @@ public class MESingularityBridge {
         private UUID getVaultOwner() { return getOwnerUUID() != null ? getOwnerUUID() : DEFAULT_OWNER; }
 
         private class VaultItemHandler implements IItemHandler {
-            private List<Item> keys() {
+            private List<net.minecraft.world.item.Item> keys() {
                 if (!(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.hasActiveStorage(getVaultOwner())) return List.of();
                 return new ArrayList<>(SingularityStorageData.get(sl).getVault(getVaultOwner()).items.keySet());
             }
@@ -64,7 +64,7 @@ public class MESingularityBridge {
                 if (!(getLevel() instanceof ServerLevel sl)) return ItemStack.EMPTY;
                 var list = keys();
                 if (slot < 0 || slot >= list.size()) return ItemStack.EMPTY;
-                Item it = list.get(slot);
+                net.minecraft.world.item.Item it = list.get(slot);
                 BigInteger cnt = SingularityStorageData.get(sl).getVault(getVaultOwner()).items.getOrDefault(it, BigInteger.ZERO);
                 int show = cnt.min(BigInteger.valueOf(Integer.MAX_VALUE)).intValue();
                 return show > 0 ? new ItemStack(it, show) : ItemStack.EMPTY;
