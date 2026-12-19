@@ -39,7 +39,7 @@ public class AstroMultiblocksBuilder {
     public static GTRecipeType QUASAR_GENERATOR_RECIPES, STELLAR_SPLITTER_RECIPES, NEBULA_CONDENSER_RECIPES, DARK_MATTER_EXTRACTOR_RECIPES, HADRON_COLLIDER_RECIPES, ORBITAL_SIPHON_RECIPES;
     public static MultiblockMachineDefinition QUASAR_GENERATOR, STELLAR_SPLITTER, NEBULA_CONDENSER, DARK_MATTER_EXTRACTOR, HADRON_COLLIDER, ORBITAL_SIPHON, SINGULARITY_STORAGE;
 
-    private static FactoryBlockPattern loadPattern(String path) {
+    public static FactoryBlockPattern loadPattern(String path) {
         FactoryBlockPattern pat = FactoryBlockPattern.start();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(AstroMultiblocksBuilder.class.getResourceAsStream(path), StandardCharsets.UTF_8))) {
             for (String line : br.lines().filter(l -> !l.isBlank()).toList()) pat.aisle(line.split(","));

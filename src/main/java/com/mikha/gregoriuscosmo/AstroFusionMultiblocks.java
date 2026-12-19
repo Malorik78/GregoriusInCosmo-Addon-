@@ -1,4 +1,12 @@
 package com.mikha.gregoriuscosmo;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.gui.GuiTextures;
+import com.gregtechceu.gtceu.api.machine.RotationState;
+import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
+import com.gregtechceu.gtceu.api.recipe.kind.GTRecipe;
+import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
+import com.gregtechceu.gtceu.data.recipe.GTRecipeModifiers;
 
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
@@ -69,7 +77,7 @@ public class AstroFusionMultiblocks {
                 .langValue("Mega Fusion Reactor MK-I")
                 .rotationState(RotationState.ALL)
                 .recipeTypes(GTRecipeTypes.FUSION_RECIPES)
-                .recipeModifiers(com.gregtechceu.gtceu.common.data.GTRecipeModifiers.PARALLEL_HATCH, com.gregtechceu.gtceu.common.data.GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.PERFECT_OVERCLOCK))
+                .recipeModifiers(com.gregtechceu.gtceu.data.recipe.GTRecipeModifiers.PARALLEL_HATCH, com.gregtechceu.gtceu.data.recipe.GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.PERFECT_OVERCLOCK))
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> AstroMultiblocksBuilder.loadPattern("/assets/gic/mega_fusion_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
@@ -85,7 +93,7 @@ public class AstroFusionMultiblocks {
                 .langValue("Mega Fusion Reactor MK-II")
                 .rotationState(RotationState.ALL)
                 .recipeTypes(GTRecipeTypes.FUSION_RECIPES)
-                .recipeModifiers(com.gregtechceu.gtceu.common.data.GTRecipeModifiers.PARALLEL_HATCH, com.gregtechceu.gtceu.common.data.GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.PERFECT_OVERCLOCK))
+                .recipeModifiers(com.gregtechceu.gtceu.data.recipe.GTRecipeModifiers.PARALLEL_HATCH, com.gregtechceu.gtceu.data.recipe.GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.PERFECT_OVERCLOCK))
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> AstroMultiblocksBuilder.loadPattern("/assets/gic/mega_fusion_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
@@ -101,7 +109,7 @@ public class AstroFusionMultiblocks {
                 .langValue("Mega Fusion Reactor MK-III")
                 .rotationState(RotationState.ALL)
                 .recipeTypes(GTRecipeTypes.FUSION_RECIPES)
-                .recipeModifiers(com.gregtechceu.gtceu.common.data.GTRecipeModifiers.PARALLEL_HATCH, com.gregtechceu.gtceu.common.data.GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.PERFECT_OVERCLOCK))
+                .recipeModifiers(com.gregtechceu.gtceu.data.recipe.GTRecipeModifiers.PARALLEL_HATCH, com.gregtechceu.gtceu.data.recipe.GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.PERFECT_OVERCLOCK))
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> AstroMultiblocksBuilder.loadPattern("/assets/gic/mega_fusion_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
