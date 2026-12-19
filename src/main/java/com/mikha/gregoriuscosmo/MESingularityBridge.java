@@ -1,26 +1,11 @@
 package com.mikha.gregoriuscosmo;
 
-import appeng.api.config.Actionable;
-import appeng.api.networking.GridFlags;
-import appeng.api.networking.GridHelper;
-import appeng.api.networking.IGridNode;
-import appeng.api.networking.IGridNodeListener;
-import appeng.api.networking.IManagedGridNode;
-import appeng.api.networking.security.IActionSource;
-import appeng.api.stacks.AEFluidKey;
-import appeng.api.stacks.AEItemKey;
-import appeng.api.stacks.AEKey;
-import appeng.api.stacks.KeyCounter;
-import appeng.api.storage.IStorageMounts;
-import appeng.api.storage.IStorageProvider;
-import appeng.api.storage.MEStorage;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -40,14 +25,6 @@ public class MESingularityBridge {
     private static final UUID DEFAULT_OWNER = UUID.fromString("00000000-0000-0000-0000-000000000001");
     public static MachineDefinition ME_SINGULARITY_BRIDGE;
 
-        public static void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
-        if (ME_SINGULARITY_BRIDGE == null) return;
-        event.registerBlockEntity(appeng.api.AECapabilities.IN_WORLD_GRID_NODE_HOST, ME_SINGULARITY_BRIDGE.getBlockEntityType(), (be, side) -> {
-            if (be instanceof IMachineBlockEntity mbe && mbe.getMetaMachine() instanceof MESingularityBridgeMachine bm) return bm;
-            return null;
-        });
-    }
-
     public static void register(GTRegistrate reg) {
         ME_SINGULARITY_BRIDGE = reg.machine("me_singularity_bridge", MESingularityBridgeMachine::new)
                 .langValue("ME Singularity Storage Bridge")
@@ -57,63 +34,87 @@ public class MESingularityBridge {
                 .register();
     }
 
-    public static class MESingularityBridgeMachine extends MultiblockPartMachine implements IStorageProvider, MEStorage, appeng.api.networking.IInWorldGridNodeHost {
-        private final IManagedGridNode mainNode;
-                
-        public MESingularityBridgeMachine(IMachineBlockEntity holder) {
-            super(holder);
-            this.mainNode = GridHelper.createManagedNode(this, new IGridNodeListener<MESingularityBridgeMachine>() {
-                        @Override public void onSaveChanges(MESingularityBridgeMachine o, IGridNode n) {}
-                    })
-                    .setFlags(GridFlags.REQUIRE_CHANNEL)
-                    .setExposedOnSides(java.util.EnumSet.allOf(net.minecraft.core.Direction.class))
-                    .setIdlePowerUsage(16.0)
-                    .addService(IStorageProvider.class, this)
-                    .setVisualRepresentation(new ItemStack(holder.self().getBlockState().getBlock()));
-        }
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        if (ME_SINGULARITY_BRIDGE == null) return;
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ME_SINGULARITY_BRIDGE.getBlockEntityType(), (be, side) -> {
+            if (be instanceof IMachineBlockEntity mbe && mbe.getMetaMachine() instanceof MESingularityBridgeMachine bm) return bm.itemView;
+            return null;
+        });
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ME_SINGULARITY_BRIDGE.getBlockEntityType(), (be, side) -> {
+            if (be instanceof IMachineBlockEntity mbe && mbe.getMetaMachine() instanceof MESingularityBridgeMachine bm) return bm.fluidView;
+            return null;
+        });
+    }
 
-        @Override public void onLoad() { super.onLoad(); if (!isRemote()) mainNode.create(getLevel(), getPos()); }
-        @Override public void onUnload() { super.onUnload(); mainNode.destroy(); }
-        @Override public appeng.api.networking.IGridNode getGridNode(net.minecraft.core.Direction dir) { return mainNode.getNode(); }
-        @Override public void mountInventories(IStorageMounts mounts) { mounts.mount(this, 100); }
-        @Override public Component getDescription() { return Component.translatable("block.gic.me_singularity_bridge"); }
+    public static class MESingularityBridgeMachine extends MultiblockPartMachine {
+        public final IItemHandler itemView = new VaultItemHandler();
+        public final IFluidHandler fluidView = new VaultFluidHandler();
+
+        public MESingularityBridgeMachine(IMachineBlockEntity holder) { super(holder); }
 
         private UUID getVaultOwner() { return getOwnerUUID() != null ? getOwnerUUID() : DEFAULT_OWNER; }
 
-        @Override
-        public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
-            if (amount <= 0 || !(getLevel() instanceof ServerLevel sl)) return 0;
-            var data = SingularityStorageData.get(sl);
-            int capped = (int) Math.min(amount, Integer.MAX_VALUE);
-            boolean sim = mode == Actionable.SIMULATE;
-            if (what instanceof AEItemKey ik) return data.insertItem(getVaultOwner(), ik.toStack(capped), sim);
-            if (what instanceof AEFluidKey fk) return data.insertFluid(getVaultOwner(), new FluidStack(fk.getFluid(), capped), sim);
-            return 0;
-        }
-
-        @Override
-        public long extract(AEKey what, long amount, Actionable mode, IActionSource source) {
-            if (amount <= 0 || !(getLevel() instanceof ServerLevel sl)) return 0;
-            var data = SingularityStorageData.get(sl);
-            int capped = (int) Math.min(amount, Integer.MAX_VALUE);
-            boolean sim = mode == Actionable.SIMULATE;
-            if (what instanceof AEItemKey ik) return data.extractItem(getVaultOwner(), ik.getItem(), capped, sim).getCount();
-            if (what instanceof AEFluidKey fk) return data.extractFluid(getVaultOwner(), fk.getFluid(), capped, sim).getAmount();
-            return 0;
-        }
-
-        @Override
-        public void getAvailableStacks(KeyCounter out) {
-            if (!(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.hasActiveStorage(getVaultOwner())) return;
-            var vault = SingularityStorageData.get(sl).getVault(getVaultOwner());
-            var maxLong = BigInteger.valueOf(Long.MAX_VALUE);
-            for (var entry : vault.items.entrySet()) {
-                long amt = entry.getValue().min(maxLong).longValue();
-                if (amt > 0) out.add(AEItemKey.of(entry.getKey()), amt);
+        private class VaultItemHandler implements IItemHandler {
+            private List<Item> keys() {
+                if (!(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.hasActiveStorage(getVaultOwner())) return List.of();
+                return new ArrayList<>(SingularityStorageData.get(sl).getVault(getVaultOwner()).items.keySet());
             }
-            for (var entry : vault.fluids.entrySet()) {
-                long amt = entry.getValue().min(maxLong).longValue();
-                if (amt > 0) out.add(AEFluidKey.of(entry.getKey()), amt);
+            @Override public int getSlots() { return keys().size() + 1; }
+            @Override public ItemStack getStackInSlot(int slot) {
+                if (!(getLevel() instanceof ServerLevel sl)) return ItemStack.EMPTY;
+                var list = keys();
+                if (slot < 0 || slot >= list.size()) return ItemStack.EMPTY;
+                Item it = list.get(slot);
+                BigInteger cnt = SingularityStorageData.get(sl).getVault(getVaultOwner()).items.getOrDefault(it, BigInteger.ZERO);
+                int show = cnt.min(BigInteger.valueOf(Integer.MAX_VALUE)).intValue();
+                return show > 0 ? new ItemStack(it, show) : ItemStack.EMPTY;
+            }
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if (!(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.isItemAllowed(stack)) return stack;
+                int accepted = SingularityStorageData.get(sl).insertItem(getVaultOwner(), stack, simulate);
+                if (accepted >= stack.getCount()) return ItemStack.EMPTY;
+                ItemStack rem = stack.copy(); rem.shrink(accepted); return rem;
+            }
+            @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (!(getLevel() instanceof ServerLevel sl)) return ItemStack.EMPTY;
+                var list = keys();
+                if (slot < 0 || slot >= list.size()) return ItemStack.EMPTY;
+                return SingularityStorageData.get(sl).extractItem(getVaultOwner(), list.get(slot), amount, simulate);
+            }
+            @Override public int getSlotLimit(int slot) { return Integer.MAX_VALUE; }
+            @Override public boolean isItemValid(int slot, ItemStack stack) { return SingularityStorageData.isItemAllowed(stack); }
+        }
+
+        private class VaultFluidHandler implements IFluidHandler {
+            private List<Fluid> keys() {
+                if (!(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.hasActiveStorage(getVaultOwner())) return List.of();
+                return new ArrayList<>(SingularityStorageData.get(sl).getVault(getVaultOwner()).fluids.keySet());
+            }
+            @Override public int getTanks() { return keys().size() + 1; }
+            @Override public FluidStack getFluidInTank(int tank) {
+                if (!(getLevel() instanceof ServerLevel sl)) return FluidStack.EMPTY;
+                var list = keys();
+                if (tank < 0 || tank >= list.size()) return FluidStack.EMPTY;
+                Fluid fl = list.get(tank);
+                BigInteger amt = SingularityStorageData.get(sl).getVault(getVaultOwner()).fluids.getOrDefault(fl, BigInteger.ZERO);
+                int show = amt.min(BigInteger.valueOf(Integer.MAX_VALUE)).intValue();
+                return show > 0 ? new FluidStack(fl, show) : FluidStack.EMPTY;
+            }
+            @Override public int getTankCapacity(int tank) { return Integer.MAX_VALUE; }
+            @Override public boolean isFluidValid(int tank, FluidStack stack) { return true; }
+            @Override public int fill(FluidStack resource, FluidAction action) {
+                if (!(getLevel() instanceof ServerLevel sl) || resource.isEmpty()) return 0;
+                return SingularityStorageData.get(sl).insertFluid(getVaultOwner(), resource, action.simulate());
+            }
+            @Override public FluidStack drain(FluidStack resource, FluidAction action) {
+                if (!(getLevel() instanceof ServerLevel sl) || resource.isEmpty()) return FluidStack.EMPTY;
+                return SingularityStorageData.get(sl).extractFluid(getVaultOwner(), resource.getFluid(), resource.getAmount(), action.simulate());
+            }
+            @Override public FluidStack drain(int maxDrain, FluidAction action) {
+                if (!(getLevel() instanceof ServerLevel sl) || maxDrain <= 0) return FluidStack.EMPTY;
+                var list = keys();
+                if (list.isEmpty()) return FluidStack.EMPTY;
+                return SingularityStorageData.get(sl).extractFluid(getVaultOwner(), list.get(0), maxDrain, action.simulate());
             }
         }
     }

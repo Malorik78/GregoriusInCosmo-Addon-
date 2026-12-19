@@ -167,10 +167,11 @@ public class WirelessGridParts {
         }
     }
 
-    public static class WirelessCableTapMachine extends TieredEnergyMachine implements IUIMachine {
+        public static class WirelessCableTapMachine extends TieredEnergyMachine implements IUIMachine {
         protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(WirelessCableTapMachine.class, TieredEnergyMachine.MANAGED_FIELD_HOLDER);
         @Persisted public int selectedTier = GTValues.IV;
         @Persisted public int selectedAmps = 4;
+        @Persisted public boolean inputMode = false;
         @Persisted public String sourceNodeId = "";
         private TickableSubscription sub;
 
@@ -178,35 +179,49 @@ public class WirelessGridParts {
             super(holder, GTValues.OpV);
         }
 
-@Override protected NotifiableEnergyContainer createEnergyContainer(Object... args) {
-long maxV = GTValues.V[GTValues.OpV];
-var c = NotifiableEnergyContainer.emitterContainer(this, maxV * 64L * 16L, maxV, 64L);
-c.setSideOutputCondition(s -> true);
-return c;
+        @Override protected NotifiableEnergyContainer createEnergyContainer(Object... args) {
+            long maxV = GTValues.V[GTValues.OpV];
+            var c = new NotifiableEnergyContainer(this, maxV * 64L * 16L, maxV, 64L, maxV, 64L);
+            c.setSideOutputCondition(s -> !inputMode);
+            c.setSideInputCondition(s -> inputMode);
+            return c;
+        }
+
+        @Override public boolean isEnergyEmitter() { return !inputMode; }
+        @Override public ManagedFieldHolder getFieldHolder() { return MANAGED_FIELD_HOLDER; }
+        @Override public void onLoad() { super.onLoad(); if (!isRemote()) sub = subscribeServerTick(sub, this::syncCables); }
+        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
+
+        private void syncCables() {
+            if (!(getLevel() instanceof ServerLevel sl)) return;
+            long vTier = GTValues.V[selectedTier];
+            energyContainer.resetBasicInfo(vTier * selectedAmps * 16L, inputMode ? vTier : 0L, inputMode ? selectedAmps : 0L, inputMode ? 0L : vTier, inputMode ? 0L : selectedAmps);
+            if (inputMode) {
+                long stored = energyContainer.getEnergyStored();
+                if (stored > 0) {
+                    long drained = energyContainer.removeEnergy(stored);
+if (drained > 0) WirelessGridData.get(sl).addEnergy(ownerOf(holder), sl.dimension().location(), sl.getGameTime(), drained);
 }
-@Override public ManagedFieldHolder getFieldHolder() { return MANAGED_FIELD_HOLDER; }
-@Override public void onLoad() { super.onLoad(); if (!isRemote()) sub = subscribeServerTick(sub, this::feedCables); }
-@Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
-private void feedCables() {
-if (!(getLevel() instanceof ServerLevel sl)) return;
-long targetCap = GTValues.V[selectedTier] * (long) selectedAmps * 16L;
+} else {
+long targetCap = vTier * (long) selectedAmps * 16L;
 long need = Math.max(0, targetCap - energyContainer.getEnergyStored());
 if (need > 0) {
-long ampsToDraw = Math.min(selectedAmps, (need + GTValues.V[selectedTier] - 1) / GTValues.V[selectedTier]);
+long ampsToDraw = Math.min(selectedAmps, (need + vTier - 1) / vTier);
 long pulled = WirelessGridData.get(sl).drawEnergy(ownerOf(holder), sl.dimension().location(), sl.getGameTime(), sourceNodeId, selectedTier, ampsToDraw);
 if (pulled > 0) energyContainer.addEnergy(pulled);
 }
 }
+}
 @Override
 public ModularUI createUI(Player player) {
-var root = new WidgetGroup(0, 0, 220, 155);
+var root = new WidgetGroup(0, 0, 220, 175);
 root.setBackground(GuiTextures.BACKGROUND);
-root.addWidget(new LabelWidget(10, 8, "Wireless Cable Tap (To GT Cables)"));
+root.addWidget(new LabelWidget(10, 8, "Wireless Cable Transformer Tap"));
 var panel = new WidgetGroup(8, 24, 204, 66);
 panel.setBackground(GuiTextures.DISPLAY);
 panel.addWidget(new ComponentPanelWidget(6, 6, list -> {
-list.add(Component.literal("Cable Voltage: " + GTValues.VN[selectedTier]).withStyle(ChatFormatting.AQUA));
-list.add(Component.literal("Cable Amps: " + selectedAmps + " A (" + (GTValues.V[selectedTier] * selectedAmps) + " EU/t)").withStyle(ChatFormatting.GREEN));
+list.add(Component.literal("Mode: " + (inputMode ? "INPUT (Cable -> Cloud)" : "OUTPUT (Cloud -> Cable)")).withStyle(inputMode ? ChatFormatting.GOLD : ChatFormatting.GREEN));
+list.add(Component.literal("Voltage: " + GTValues.VN[selectedTier] + " | Amps: " + selectedAmps + "A").withStyle(ChatFormatting.AQUA));
 list.add(Component.literal("Source: " + (sourceNodeId.isEmpty() ? "Direct Monument" : sourceNodeId)).withStyle(ChatFormatting.YELLOW));
 }));
 root.addWidget(panel);
@@ -218,7 +233,10 @@ int idx = 0;
 for (int i = 0; i < AMP_STEPS.length; i++) if (AMP_STEPS[i] == selectedAmps) idx = i;
 selectedAmps = AMP_STEPS[(idx + 1) % AMP_STEPS.length];
 }).setButtonTexture(GuiTextures.BUTTON, new TextTexture("Amps +")));
-root.addWidget(new ButtonWidget(10, 120, 200, 18, GuiTextures.BUTTON, cd -> {
+root.addWidget(new ButtonWidget(10, 118, 200, 18, GuiTextures.BUTTON, cd -> {
+inputMode = !inputMode;
+}).setButtonTexture(GuiTextures.BUTTON, new TextTexture("Toggle Mode (Output / Input)")));
+root.addWidget(new ButtonWidget(10, 140, 200, 18, GuiTextures.BUTTON, cd -> {
 if (getLevel() instanceof ServerLevel sl) {
 var keys = new ArrayList<>(WirelessGridData.get(sl).getGrid(ownerOf(holder)).nodes.keySet());
 if (keys.isEmpty()) sourceNodeId = "";
@@ -228,7 +246,7 @@ sourceNodeId = (idx + 1 >= keys.size()) ? "" : keys.get(idx + 1);
 }
 }
 }).setButtonTexture(GuiTextures.BUTTON, new TextTexture("Select Cube / Monument")));
-return new ModularUI(220, 155, this, player).widget(root);
+return new ModularUI(220, 175, this, player).widget(root);
 }
 }
 public static class GridControlTerminalMachine extends com.gregtechceu.gtceu.api.machine.MetaMachine implements IUIMachine {

@@ -340,32 +340,62 @@ float time = (mc.level.getGameTime() % 24000L) + event.getPartialTick().getGameT
 var buf = mc.renderBuffers().bufferSource();
 var texWhite = ResourceLocation.parse("minecraft:textures/misc/white.png");
 var vcGlow = buf.getBuffer(RenderType.entityTranslucentEmissive(texWhite));
-for (EnergyMonumentMachine m : EnergyMonumentMachine.INSTANCES) {
-if (m.getLevel() != mc.level || !m.isFormed()) continue;
-Direction back = m.getFrontFacing().getOpposite();
-var pos = m.getPos();
-ps.pushPose();
-ps.translate(pos.getX() + 0.5 + back.getStepX() * 2.0 - cam.x, pos.getY() + 4.0 - cam.y, pos.getZ() + 0.5 + back.getStepZ() * 2.0 - cam.z);
-var mat = ps.last().pose();
-for (int bolt = 0; bolt != 6; bolt++) {
-float phase = (time * 0.25f + bolt * 1.7f);
-float a0 = (float)(bolt * Math.PI / 3.0 + Math.sin(phase) * 0.4);
-float r0 = 1.25f;
-float x0 = (float)Math.cos(a0) * r0, z0 = (float)Math.sin(a0) * r0;
-float x1 = (float)Math.sin(phase * 1.3f) * 0.55f, z1 = (float)Math.cos(phase * 1.1f) * 0.55f;
-int al = (int)(140 + 105 * Math.sin(time * 0.4f + bolt * 2.1f));
-vcGlow.addVertex(mat, x0 - 0.06f, -2.8f, z0).setColor(80,210,255,al).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, x1 - 0.08f,  0.0f, z1).setColor(175,110,255,235).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, x1 + 0.08f,  0.0f, z1).setColor(175,110,255,235).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, x0 + 0.06f, -2.8f, z0).setColor(80,210,255,al).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, x1 - 0.08f,  0.0f, z1).setColor(175,110,255,235).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, -x0 - 0.06f, 2.8f, -z0).setColor(80,210,255,al).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, -x0 + 0.06f, 2.8f, -z0).setColor(80,210,255,al).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, x1 + 0.08f,  0.0f, z1).setColor(175,110,255,235).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-}
-ps.popPose();
-}
-for (EnergyDiffuserMachine d : EnergyDiffuserMachine.INSTANCES) {
+        for (EnergyMonumentMachine m : EnergyMonumentMachine.INSTANCES) {
+            if (m.getLevel() != mc.level || !m.isFormed()) continue;
+            Direction back = m.getFrontFacing().getOpposite();
+            var pos = m.getPos();
+            ps.pushPose();
+            ps.translate(pos.getX() + 0.5 + back.getStepX() * 2.0 - cam.x, pos.getY() + 4.0 - cam.y, pos.getZ() + 0.5 + back.getStepZ() * 2.0 - cam.z);
+
+            // 1. Central vertical plasma column with pulsing energy waves
+            var matCol = ps.last().pose();
+            float rCol = 0.42f + (float)Math.sin(time * 0.12f) * 0.08f;
+            for (int j = 0; j != 32; j++) {
+                float a0 = (float)(2.0 * Math.PI * j / 32), a1 = (float)(2.0 * Math.PI * (j + 1) / 32);
+                float c0 = (float)Math.cos(a0), s0 = (float)Math.sin(a0), c1 = (float)Math.cos(a1), s1 = (float)Math.sin(a1);
+                vcGlow.addVertex(matCol, rCol*c0, -2.9f, rCol*s0).setColor(70,190,255,155).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matCol, rCol*c0,  2.9f, rCol*s0).setColor(150,90,255,155).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matCol, rCol*c1,  2.9f, rCol*s1).setColor(150,90,255,155).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matCol, rCol*c1, -2.9f, rCol*s1).setColor(70,190,255,155).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+            }
+
+            // 2. Three counter-rotating plasma gyroscope rings around the core
+            for (int ring = 0; ring != 3; ring++) {
+                ps.pushPose();
+                float dir = (ring % 2 == 0) ? 1.0f : -1.0f;
+                ps.mulPose(Axis.YP.rotationDegrees(time * (1.8f + ring * 0.6f) * dir));
+                ps.mulPose(Axis.XP.rotationDegrees(48.0f + ring * 38.0f));
+                ps.mulPose(Axis.ZP.rotationDegrees(time * 1.1f * dir));
+                var matR = ps.last().pose();
+                float rr = 1.05f + ring * 0.16f;
+                float rw = 0.13f;
+                for (int j = 0; j != 48; j++) {
+                    float a0 = (float)(2.0 * Math.PI * j / 48), a1 = (float)(2.0 * Math.PI * (j + 1) / 48);
+                    float c0 = (float)Math.cos(a0), s0 = (float)Math.sin(a0), c1 = (float)Math.cos(a1), s1 = (float)Math.sin(a1);
+                    vcGlow.addVertex(matR, (rr-rw)*c0, 0f, (rr-rw)*s0).setColor(100,225,255,220).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                    vcGlow.addVertex(matR, (rr+rw)*c0, 0f, (rr+rw)*s0).setColor(165,95,255,55).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                    vcGlow.addVertex(matR, (rr+rw)*c1, 0f, (rr+rw)*s1).setColor(165,95,255,55).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                    vcGlow.addVertex(matR, (rr-rw)*c1, 0f, (rr-rw)*s1).setColor(100,225,255,220).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                }
+                ps.popPose();
+            }
+
+            // 3. Central glowing plasma core
+            ps.mulPose(event.getCamera().rotation());
+            var matC = ps.last().pose();
+            float rCore = 0.72f + (float)Math.sin(time * 0.15f) * 0.08f;
+            for (int j = 0; j != 48; j++) {
+                float a0 = (float)(2.0 * Math.PI * j / 48), a1 = (float)(2.0 * Math.PI * (j + 1) / 48);
+                float c0 = (float)Math.cos(a0), s0 = (float)Math.sin(a0), c1 = (float)Math.cos(a1), s1 = (float)Math.sin(a1);
+                vcGlow.addVertex(matC, 0f, 0f, 0f).setColor(235,250,255,255).setUv(0.5f,0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,0,1);
+                vcGlow.addVertex(matC, rCore*c0, rCore*s0, 0f).setColor(95,195,255,0).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,0,1);
+                vcGlow.addVertex(matC, rCore*c1, rCore*s1, 0f).setColor(95,195,255,0).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,0,1);
+                vcGlow.addVertex(matC, 0f, 0f, 0f).setColor(235,250,255,255).setUv(0.5f,0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,0,1);
+            }
+            ps.popPose();
+        }
+
+        for (EnergyDiffuserMachine d : EnergyDiffuserMachine.INSTANCES) {
 if (d.getLevel() != mc.level || !d.isFormed()) continue;
 Direction back = d.getFrontFacing().getOpposite();
 var pos = d.getPos();
