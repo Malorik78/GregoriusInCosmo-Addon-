@@ -1,0 +1,17 @@
+-----------------,--------C--------,------GGGGG------,--------C--------,-----------------
+--------C--------,-----CCCCCCC-----,----GGCCCCCGG----,-----CCCCCCC-----,--------C--------
+-----CCCCCCC-----,---CCCCCCCCCCC---,---GCFFFFFFFCG---,---CCCCCCCCCCC---,-----CCCCCCC-----
+----CCCCCCCCC----,--CCCCCCCCCCCCC--,--GCFFFFCFFFFCG--,--CCCCCCCCCCCCC--,----CCCCCCCCC----
+---CCC-----CCC---,--CCCCCCCCCCCCC--,-GCFFCGGGGGCFFCG-,--CCCCCCCCCCCCC--,---CCC-----CCC---
+--CCC-------CCC--,-CCCCC-----CCCCC-,-GFFCG-----GCFFG-,-CCCCC-----CCCCC-,--CCC-------CCC--
+--CC---------CC--,-CCCC-------CCCC-,GCFFG-------GFFCG,-CCCC-------CCCC-,--CC---------CC--
+--CC---------CC--,-CCCC-------CCCC-,GCFFG-------GFFCG,-CCCC-------CCCC-,--CC---------CC--
+-CCC---------CCC-,CCCCC-------CCCCC,GCFCG-------GCFCG,CCCCC-------CCCCC,-CCC---------CCC-
+--CC---------CC--,-CCCC-------CCCC-,GCFFG-------GFFCG,-CCCC-------CCCC-,--CC---------CC--
+--CC---------CC--,-CCCC-------CCCC-,GCFFG-------GFFCG,-CCCC-------CCCC-,--CC---------CC--
+--CCC-------CCC--,-CCCCC-----CCCCC-,-GFFCG-----GCFFG-,-CCCCC-----CCCCC-,--CCC-------CCC--
+---CCC-----CCC---,--CCCCCCCCCCCCC--,-GCFFCGGGGGCFFCG-,--CCCCCCCCCCCCC--,---CCC-----CCC---
+----CCCCCCCCC----,--CCCCCCCCCCCCC--,--GCFFFFCFFFFCG--,--CCCCCCCCCCCCC--,----CCCCCCCCC----
+-----CCCCCCC-----,---CCCCCCCCCCC---,---GCFFFFFFFCG---,---CCCCCCCCCCC---,-----CCCCCCC-----
+--------C--------,-----CCCCCCC-----,----GGCCCCCGG----,-----CCCCCCC-----,--------C--------
+-----------------,--------C--------,------GGKGG------,--------C--------,-----------------

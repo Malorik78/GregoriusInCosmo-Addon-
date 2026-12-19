@@ -76,12 +76,7 @@ public class PlanetaryCoreDrill {
         @Override public void onLoad() { super.onLoad(); INSTANCES.add(this); }
         @Override public void onUnload() { super.onUnload(); INSTANCES.remove(this); }
 
-        public boolean isForbiddenDimension() {
-            Level lvl = getLevel();
-            if (lvl == null) return true;
-            var key = lvl.dimension();
-            return key == Level.OVERWORLD || key == Level.NETHER || key == Level.END;
-        }
+        public boolean isForbiddenDimension() { return false; }
 
         public boolean isDuplicateOnPlanet() {
             Level lvl = getLevel();
