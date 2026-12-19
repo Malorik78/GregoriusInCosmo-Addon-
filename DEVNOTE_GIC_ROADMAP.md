@@ -18,3 +18,4 @@
    - Unbound planetary resource bindings & space suit life-support integration (GT / MekaSuit).
 6. **Quest Line & Open Beta**: Build FTB Quests progression chain -> Open Beta release.
 7. **Separate Addon (`GregTech Kinetics`)**: Standalone Create <-> GTCEu early-game kinetic bridge (kept separate so `gic` has zero hard dependency on Create).
+6. **Deep Space Telescope & Space Elevator**: Add orbital/deep-space Telescope multiblock (scans & unlocks hyper-jump coordinates for Unbound planets) and integrate the existing Space Elevator base into orbital logistics.
