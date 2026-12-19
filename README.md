@@ -1,5 +1,7 @@
 # Gregorius in Cosmo Addon (`gic`)
 
+> **⚠️ EARLY DEVELOPMENT / WORK IN PROGRESS:** This mod is currently in active early development. Survival controller recipes, cross-mod progression links, and final balance are not yet wired up — it is **not playable** as a complete survival experience yet.
+
 High-end space & cosmic multiblock addon for **GTCEu Modern (1.21.1)** and **Unbound**.
 
 ## Features (`v1.0.8`)
