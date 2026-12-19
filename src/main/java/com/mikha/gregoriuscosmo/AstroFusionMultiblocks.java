@@ -30,7 +30,7 @@ public class AstroFusionMultiblocks {
     public static MultiblockMachineDefinition MEGA_FUSION_MK2;
     public static MultiblockMachineDefinition MEGA_FUSION_MK3;
 
-    private static FactoryBlockPattern stdTorusPattern(MultiblockMachineDefinition def) {
+    private static BlockPattern stdTorusPattern(MultiblockMachineDefinition def) {
         return FactoryBlockPattern.start()
                 .aisle("---------------", "------CGC------", "---------------")
                 .aisle("------CGC------", "----CC---CC----", "------CGC------")
