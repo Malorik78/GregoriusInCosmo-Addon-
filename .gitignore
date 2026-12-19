@@ -5,3 +5,6 @@ run/
 .idea/
 *.iml
 .vscode/
+_ref_tst/
+gradle-8.10.2/
+libs/
