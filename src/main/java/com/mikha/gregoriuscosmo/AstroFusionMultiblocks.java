@@ -31,8 +31,7 @@ public class AstroFusionMultiblocks {
     public static MultiblockMachineDefinition MEGA_FUSION_MK2;
     public static MultiblockMachineDefinition MEGA_FUSION_MK3;
 
-    private static java.util.function.Function<MultiblockMachineDefinition, com.gregtechceu.gtceu.api.pattern.BlockPattern> stdTorus() { return def ->
-        return FactoryBlockPattern.start()
+    private static java.util.function.Function<MultiblockMachineDefinition, com.gregtechceu.gtceu.api.pattern.BlockPattern> stdTorus() { return def -> FactoryBlockPattern.start()
                 .aisle("---------------", "------CGC------", "---------------")
                 .aisle("------CGC------", "----CC---CC----", "------CGC------")
                 .aisle("----CC---CC----", "---C-------C---", "----CC---CC----")
