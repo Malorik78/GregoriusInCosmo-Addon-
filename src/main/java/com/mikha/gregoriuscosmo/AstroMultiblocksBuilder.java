@@ -895,19 +895,19 @@ ps.popPose();
 
     }
 
-    public static class SingularityStorageMachine extends com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine implements com.gregtechceu.gtceu.api.machine.feature.IUIMachine {
+        public static class SingularityStorageMachine extends com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine implements com.gregtechceu.gtceu.api.machine.feature.IUIMachine {
         public static final java.util.Set<SingularityStorageMachine> INSTANCES = java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<>());
         public SingularityStorageMachine(IMachineBlockEntity holder) { super(holder); }
         @Override public void onLoad() { super.onLoad(); INSTANCES.add(this); }
         @Override public void onUnload() { super.onUnload(); INSTANCES.remove(this); }
         @Override
         public com.lowdragmc.lowdraglib.gui.modular.ModularUI createUI(net.minecraft.world.entity.player.Player player) {
-            var root = new com.lowdragmc.lowdraglib.gui.widget.WidgetGroup(0, 0, 210, 160);
+            var root = new com.lowdragmc.lowdraglib.gui.widget.WidgetGroup(0, 0, 216, 120);
             root.setBackground(com.gregtechceu.gtceu.api.gui.GuiTextures.BACKGROUND);
             root.addWidget(new com.lowdragmc.lowdraglib.gui.widget.LabelWidget(10, 8, "Singularity Storage Core"));
-            var textPanel = new com.lowdragmc.lowdraglib.gui.widget.DraggableScrollableWidgetGroup(8, 24, 194, 128);
+            var textPanel = new com.lowdragmc.lowdraglib.gui.widget.WidgetGroup(8, 24, 200, 86);
             textPanel.setBackground(com.gregtechceu.gtceu.api.gui.GuiTextures.DISPLAY);
-            textPanel.addWidget(new com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget(6, 6, list -> {
+            textPanel.addWidget(new com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget(8, 8, list -> {
                 if (!isFormed()) {
                     list.add(net.minecraft.network.chat.Component.literal("Structure: NOT FORMED").withStyle(net.minecraft.ChatFormatting.RED));
                     return;
@@ -916,20 +916,18 @@ ps.popPose();
                 if (getLevel() instanceof net.minecraft.server.level.ServerLevel sl) {
                     var owner = getOwnerUUID() != null ? getOwnerUUID() : java.util.UUID.fromString("00000000-0000-0000-0000-000000000001");
                     var v = SingularityStorageData.get(sl).getVault(owner);
-                    list.add(net.minecraft.network.chat.Component.literal("Item Types: " + v.items.size() + " | Fluid Types: " + v.fluids.size()).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
-                    int shown = 0;
-                    for (var e : v.items.entrySet()) {
-                        if (shown++ >= 14) break;
-                        list.add(net.minecraft.network.chat.Component.literal("• " + e.getKey().getDescription().getString() + ": " + e.getValue()).withStyle(net.minecraft.ChatFormatting.WHITE));
-                    }
-                    for (var e : v.fluids.entrySet()) {
-                        if (shown++ >= 24) break;
-                        list.add(net.minecraft.network.chat.Component.literal("~ " + e.getKey().getFluidType().getDescription().getString() + ": " + e.getValue() + " mB").withStyle(net.minecraft.ChatFormatting.BLUE));
-                    }
+                    java.math.BigInteger totalItems = java.math.BigInteger.ZERO;
+                    for (var amt : v.items.values()) totalItems = totalItems.add(amt);
+                    java.math.BigInteger totalMb = java.math.BigInteger.ZERO;
+                    for (var amt : v.fluids.values()) totalMb = totalMb.add(amt);
+                    java.math.BigInteger totalBuckets = totalMb.divide(java.math.BigInteger.valueOf(1000L));
+                    list.add(net.minecraft.network.chat.Component.literal("Types: " + v.items.size() + " Items | " + v.fluids.size() + " Fluids").withStyle(net.minecraft.ChatFormatting.GRAY));
+                    list.add(net.minecraft.network.chat.Component.literal("Total Items: " + WirelessGridParts.formatUnits(totalItems)).withStyle(net.minecraft.ChatFormatting.WHITE));
+                    list.add(net.minecraft.network.chat.Component.literal("Total Fluids: " + WirelessGridParts.formatUnits(totalBuckets) + " Buckets").withStyle(net.minecraft.ChatFormatting.GOLD));
                 }
             }));
             root.addWidget(textPanel);
-            return new com.lowdragmc.lowdraglib.gui.modular.ModularUI(210, 160, this, player).widget(root);
+            return new com.lowdragmc.lowdraglib.gui.modular.ModularUI(216, 120, this, player).widget(root);
         }
     }
 
