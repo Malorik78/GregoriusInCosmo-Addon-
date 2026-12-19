@@ -36,6 +36,8 @@ public class GregoriusCosmoAddon implements IGTAddon {
         SpaceElevatorBuilder.registerAll(REGISTRATE);
         
         AstroMultiblocksBuilder.registerAll(REGISTRATE);
+        WirelessGridMultiblocks.registerAll(REGISTRATE);
+        WirelessGridParts.registerAll(REGISTRATE);
         SingularityHatches.registerAll(REGISTRATE);
         if (net.neoforged.fml.ModList.get().isLoaded("ae2")) MESingularityBridge.register(REGISTRATE);
 

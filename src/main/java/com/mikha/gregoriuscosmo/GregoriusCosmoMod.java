@@ -17,6 +17,7 @@ if (e.getRegistryKey().equals(com.gregtechceu.gtceu.api.registry.GTRegistries.MA
 if (FMLEnvironment.dist == Dist.CLIENT) {
 bus.addListener(AstroMultiblocksBuilder::registerRenderers);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(AstroMultiblocksBuilder::onRenderLevelStage);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(WirelessGridMultiblocks::onRenderLevelStage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(AstroSoundsHandler::onClientTick);
 }
 }

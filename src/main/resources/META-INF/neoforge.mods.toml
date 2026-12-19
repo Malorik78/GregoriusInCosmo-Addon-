@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="gic"
-version="1.0.8"
+version="1.0.9"
 displayName="GiC: Gregorian in Cosmo"
 description="Native GTCEu multiblocks for Gregorius in Cosmo"
 [[dependencies.gic]]

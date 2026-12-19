@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"gic:block/machine/energy_diffuser_cube"},"facing=south":{"model":"gic:block/machine/energy_diffuser_cube","y":180},"facing=west":{"model":"gic:block/machine/energy_diffuser_cube","y":270},"facing=east":{"model":"gic:block/machine/energy_diffuser_cube","y":90}}}
