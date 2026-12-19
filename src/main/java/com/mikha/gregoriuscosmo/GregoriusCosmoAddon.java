@@ -41,6 +41,8 @@ public class GregoriusCosmoAddon implements IGTAddon {
         MESingularityBridge.register(REGISTRATE);
         WirelessGridMultiblocks.registerAll(REGISTRATE);
         WirelessGridParts.registerAll(REGISTRATE);
+        AstroFusionMultiblocks.registerAll(REGISTRATE);
+        PlanetaryCoreDrill.registerAll(REGISTRATE);
     }
 
     @Override
