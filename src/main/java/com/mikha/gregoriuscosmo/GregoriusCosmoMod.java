@@ -10,6 +10,18 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public class GregoriusCosmoMod {
     public GregoriusCosmoMod(IEventBus bus) {
 GregoriusCosmoAddon.REGISTRATE.registerEventListeners(bus);
+        bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent ev) -> {
+            if (ev.getTabKey().equals(GregoriusCosmoAddon.GIC_TAB.getKey())) {
+                for (var entry : net.minecraft.core.registries.BuiltInRegistries.BLOCK.entrySet()) {
+                    if (entry.getKey().location().getNamespace().equals("gic")) {
+                        var item = entry.getValue().asItem();
+                        if (item != net.minecraft.world.item.Items.AIR && !ev.getParentEntries().contains(new net.minecraft.world.item.ItemStack(item))) {
+                            ev.accept(item);
+                        }
+                    }
+                }
+            }
+        });
         bus.addListener(MESingularityBridge::registerCapabilities);
 bus.addListener(EventPriority.HIGHEST, RegisterEvent.class, e -> {
 if (e.getRegistryKey().equals(com.gregtechceu.gtceu.api.registry.GTRegistries.MATERIAL_REGISTRY)) AstroMaterials.register();
