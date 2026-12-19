@@ -207,8 +207,8 @@ list.add(Component.literal("Status: ACTIVE (64A Output Cap)").withStyle(ChatForm
 if (getLevel() instanceof ServerLevel sl) {
 UUID owner = getOwnerUUID() != null ? getOwnerUUID() : DEFAULT_OWNER;
 var grid = WirelessGridData.get(sl).getGrid(owner);
-list.add(Component.literal("Stored: " + grid.storedEU + " EU").withStyle(ChatFormatting.GOLD));
-list.add(Component.literal("In: +" + grid.lastTickIn + " EU/t | Out: -" + grid.lastTickOut + " EU/t").withStyle(ChatFormatting.GREEN));
+list.add(Component.literal("Stored: " + WirelessGridParts.formatUnits(grid.storedEU) + "EU").withStyle(ChatFormatting.GOLD));
+list.add(Component.literal("In: +" + WirelessGridParts.formatUnits(grid.lastTickIn) + "EU/t | Out: -" + WirelessGridParts.formatUnits(grid.lastTickOut) + "EU/t").withStyle(ChatFormatting.GREEN));
 list.add(Component.literal("Dim Bridge: " + (!grid.activeTransmitters.isEmpty() ? "ONLINE" : "LOCAL ONLY")).withStyle(ChatFormatting.LIGHT_PURPLE));
 }
 }));
@@ -340,58 +340,79 @@ float time = (mc.level.getGameTime() % 24000L) + event.getPartialTick().getGameT
 var buf = mc.renderBuffers().bufferSource();
 var texWhite = ResourceLocation.parse("minecraft:textures/misc/white.png");
 var vcGlow = buf.getBuffer(RenderType.entityTranslucentEmissive(texWhite));
-        for (EnergyMonumentMachine m : EnergyMonumentMachine.INSTANCES) {
+                for (EnergyMonumentMachine m : EnergyMonumentMachine.INSTANCES) {
             if (m.getLevel() != mc.level || !m.isFormed()) continue;
             Direction back = m.getFrontFacing().getOpposite();
             var pos = m.getPos();
             ps.pushPose();
             ps.translate(pos.getX() + 0.5 + back.getStepX() * 2.0 - cam.x, pos.getY() + 4.0 - cam.y, pos.getZ() + 0.5 + back.getStepZ() * 2.0 - cam.z);
 
-            // 1. Central vertical plasma column with pulsing energy waves
-            var matCol = ps.last().pose();
-            float rCol = 0.42f + (float)Math.sin(time * 0.12f) * 0.08f;
-            for (int j = 0; j != 32; j++) {
-                float a0 = (float)(2.0 * Math.PI * j / 32), a1 = (float)(2.0 * Math.PI * (j + 1) / 32);
-                float c0 = (float)Math.cos(a0), s0 = (float)Math.sin(a0), c1 = (float)Math.cos(a1), s1 = (float)Math.sin(a1);
-                vcGlow.addVertex(matCol, rCol*c0, -2.9f, rCol*s0).setColor(70,190,255,155).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-                vcGlow.addVertex(matCol, rCol*c0,  2.9f, rCol*s0).setColor(150,90,255,155).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-                vcGlow.addVertex(matCol, rCol*c1,  2.9f, rCol*s1).setColor(150,90,255,155).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-                vcGlow.addVertex(matCol, rCol*c1, -2.9f, rCol*s1).setColor(70,190,255,155).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+            // 1. Four high-voltage diagonal tether beams from upper & lower corners into the crystal apexes
+            var matBeams = ps.last().pose();
+            float[][] corners = {{-1.35f, -1.35f}, {1.35f, -1.35f}, {1.35f, 1.35f}, {-1.35f, 1.35f}};
+            for (int c = 0; c != 4; c++) {
+                float cx = corners[c][0], cz = corners[c][1];
+                int pulseA = (int)(155 + 90 * Math.sin(time * 0.22f + c * 1.57f));
+                // Upper tether
+                vcGlow.addVertex(matBeams, cx - 0.05f, 2.85f, cz).setColor(80,220,255,pulseA).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams, -0.07f, 1.35f, 0f).setColor(185,95,255,245).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams,  0.07f, 1.35f, 0f).setColor(185,95,255,245).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams, cx + 0.05f, 2.85f, cz).setColor(80,220,255,pulseA).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                // Lower tether
+                vcGlow.addVertex(matBeams, cx - 0.05f, -2.85f, cz).setColor(80,220,255,pulseA).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams, -0.07f, -1.35f, 0f).setColor(185,95,255,245).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams,  0.07f, -1.35f, 0f).setColor(185,95,255,245).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams, cx + 0.05f, -2.85f, cz).setColor(80,220,255,pulseA).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
             }
 
-            // 2. Three counter-rotating plasma gyroscope rings around the core
-            for (int ring = 0; ring != 3; ring++) {
-                ps.pushPose();
-                float dir = (ring % 2 == 0) ? 1.0f : -1.0f;
-                ps.mulPose(Axis.YP.rotationDegrees(time * (1.8f + ring * 0.6f) * dir));
-                ps.mulPose(Axis.XP.rotationDegrees(48.0f + ring * 38.0f));
-                ps.mulPose(Axis.ZP.rotationDegrees(time * 1.1f * dir));
-                var matR = ps.last().pose();
-                float rr = 1.05f + ring * 0.16f;
-                float rw = 0.13f;
-                for (int j = 0; j != 48; j++) {
-                    float a0 = (float)(2.0 * Math.PI * j / 48), a1 = (float)(2.0 * Math.PI * (j + 1) / 48);
-                    float c0 = (float)Math.cos(a0), s0 = (float)Math.sin(a0), c1 = (float)Math.cos(a1), s1 = (float)Math.sin(a1);
-                    vcGlow.addVertex(matR, (rr-rw)*c0, 0f, (rr-rw)*s0).setColor(100,225,255,220).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-                    vcGlow.addVertex(matR, (rr+rw)*c0, 0f, (rr+rw)*s0).setColor(165,95,255,55).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-                    vcGlow.addVertex(matR, (rr+rw)*c1, 0f, (rr+rw)*s1).setColor(165,95,255,55).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-                    vcGlow.addVertex(matR, (rr-rw)*c1, 0f, (rr-rw)*s1).setColor(100,225,255,220).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-                }
-                ps.popPose();
+            // 2. Rising shockwave square energy frames
+            for (int w = 0; w != 3; w++) {
+                float cycle = ((time * 0.035f + w * 0.333f) % 1.0f);
+                float wy = -2.6f + cycle * 5.2f;
+                float wr = 0.65f + (float)Math.sin(cycle * Math.PI) * 0.65f;
+                int wa = (int)(Math.sin(cycle * Math.PI) * 210);
+                vcGlow.addVertex(matBeams, -wr, wy, -wr).setColor(95,225,255,wa).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams,  wr, wy, -wr).setColor(175,90,255,wa).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams,  wr, wy + 0.09f, -wr).setColor(175,90,255,wa).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams, -wr, wy + 0.09f, -wr).setColor(95,225,255,wa).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+
+                vcGlow.addVertex(matBeams, -wr, wy,  wr).setColor(95,225,255,wa).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams,  wr, wy,  wr).setColor(175,90,255,wa).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams,  wr, wy + 0.09f,  wr).setColor(175,90,255,wa).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBeams, -wr, wy + 0.09f,  wr).setColor(95,225,255,wa).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
             }
 
-            // 3. Central glowing plasma core
-            ps.mulPose(event.getCamera().rotation());
-            var matC = ps.last().pose();
-            float rCore = 0.72f + (float)Math.sin(time * 0.15f) * 0.08f;
-            for (int j = 0; j != 48; j++) {
-                float a0 = (float)(2.0 * Math.PI * j / 48), a1 = (float)(2.0 * Math.PI * (j + 1) / 48);
-                float c0 = (float)Math.cos(a0), s0 = (float)Math.sin(a0), c1 = (float)Math.cos(a1), s1 = (float)Math.sin(a1);
-                vcGlow.addVertex(matC, 0f, 0f, 0f).setColor(235,250,255,255).setUv(0.5f,0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,0,1);
-                vcGlow.addVertex(matC, rCore*c0, rCore*s0, 0f).setColor(95,195,255,0).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,0,1);
-                vcGlow.addVertex(matC, rCore*c1, rCore*s1, 0f).setColor(95,195,255,0).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,0,1);
-                vcGlow.addVertex(matC, 0f, 0f, 0f).setColor(235,250,255,255).setUv(0.5f,0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,0,1);
+            // 3. Sharp spinning monolithic crystal octahedron + counter-rotating blade crown
+            ps.pushPose();
+            ps.mulPose(Axis.YP.rotationDegrees(time * 2.4f));
+            var matCr = ps.last().pose();
+            float hTip = 1.48f + (float)Math.sin(time * 0.14f) * 0.08f;
+            float wMid = 0.68f;
+            float[][] vtx = {{0,hTip,0},{wMid,0,0},{0,0,wMid},{-wMid,0,0},{0,0,-wMid},{0,-hTip,0}};
+            int[][] faces = {{0,1,2},{0,2,3},{0,3,4},{0,4,1},{5,2,1},{5,3,2},{5,4,3},{5,1,4}};
+            for (int[] f : faces) {
+                vcGlow.addVertex(matCr, vtx[f[0]][0], vtx[f[0]][1], vtx[f[0]][2]).setColor(235,250,255,245).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matCr, vtx[f[1]][0], vtx[f[1]][1], vtx[f[1]][2]).setColor(95,210,255,215).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matCr, vtx[f[2]][0], vtx[f[2]][1], vtx[f[2]][2]).setColor(165,85,255,215).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matCr, vtx[f[0]][0], vtx[f[0]][1], vtx[f[0]][2]).setColor(235,250,255,245).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
             }
+            ps.popPose();
+
+            // 4. Counter-rotating 4 sharp orbital plasma blades around the crystal waist
+            ps.pushPose();
+            ps.mulPose(Axis.YP.rotationDegrees(-time * 3.8f));
+            var matBl = ps.last().pose();
+            for (int b = 0; b != 4; b++) {
+                double a = b * (Math.PI / 2.0);
+                float bx = (float)Math.cos(a), bz = (float)Math.sin(a);
+                float px = -bz * 0.14f, pz = bx * 0.14f;
+                vcGlow.addVertex(matBl, bx*0.85f - px,  0.32f, bz*0.85f - pz).setColor(110,235,255,235).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBl, bx*1.45f,       0.00f, bz*1.45f     ).setColor(220,120,255,250).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBl, bx*0.85f + px, -0.32f, bz*0.85f + pz).setColor(110,235,255,235).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+                vcGlow.addVertex(matBl, bx*0.85f - px,  0.32f, bz*0.85f - pz).setColor(110,235,255,235).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+            }
+            ps.popPose();
+
             ps.popPose();
         }
 

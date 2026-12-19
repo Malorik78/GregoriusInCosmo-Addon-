@@ -56,7 +56,7 @@ public class MESingularityBridge {
 
         private class VaultItemHandler implements IItemHandler {
             private List<net.minecraft.world.item.Item> keys() {
-                if (!(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.hasActiveStorage(getVaultOwner())) return List.of();
+                if (!isFormed() || !(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.hasActiveStorage(getVaultOwner())) return List.of();
                 return new ArrayList<>(SingularityStorageData.get(sl).getVault(getVaultOwner()).items.keySet());
             }
             @Override public int getSlots() { return keys().size() + 1; }
@@ -70,7 +70,7 @@ public class MESingularityBridge {
                 return show > 0 ? new ItemStack(it, show) : ItemStack.EMPTY;
             }
             @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                if (!(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.isItemAllowed(stack)) return stack;
+                if (!isFormed() || !(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.isItemAllowed(stack)) return stack;
                 int accepted = SingularityStorageData.get(sl).insertItem(getVaultOwner(), stack, simulate);
                 if (accepted >= stack.getCount()) return ItemStack.EMPTY;
                 ItemStack rem = stack.copy(); rem.shrink(accepted); return rem;
@@ -87,7 +87,7 @@ public class MESingularityBridge {
 
         private class VaultFluidHandler implements IFluidHandler {
             private List<Fluid> keys() {
-                if (!(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.hasActiveStorage(getVaultOwner())) return List.of();
+                if (!isFormed() || !(getLevel() instanceof ServerLevel sl) || !SingularityStorageData.hasActiveStorage(getVaultOwner())) return List.of();
                 return new ArrayList<>(SingularityStorageData.get(sl).getVault(getVaultOwner()).fluids.keySet());
             }
             @Override public int getTanks() { return keys().size() + 1; }
@@ -103,7 +103,7 @@ public class MESingularityBridge {
             @Override public int getTankCapacity(int tank) { return Integer.MAX_VALUE; }
             @Override public boolean isFluidValid(int tank, FluidStack stack) { return true; }
             @Override public int fill(FluidStack resource, FluidAction action) {
-                if (!(getLevel() instanceof ServerLevel sl) || resource.isEmpty()) return 0;
+                if (!isFormed() || !(getLevel() instanceof ServerLevel sl) || resource.isEmpty()) return 0;
                 return SingularityStorageData.get(sl).insertFluid(getVaultOwner(), resource, action.simulate());
             }
             @Override public FluidStack drain(FluidStack resource, FluidAction action) {
