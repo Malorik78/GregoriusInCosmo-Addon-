@@ -1,4 +1,5 @@
 package com.mikha.gregoriuscosmo;
+import com.lowdragmc.lowdraglib.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
