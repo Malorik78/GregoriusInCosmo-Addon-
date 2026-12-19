@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"gic:block/machine/stellar_splitter"},"facing=south":{"model":"gic:block/machine/stellar_splitter","y":180},"facing=west":{"model":"gic:block/machine/stellar_splitter","y":270},"facing=east":{"model":"gic:block/machine/stellar_splitter","y":90}}}
