@@ -790,7 +790,7 @@ ps.popPose();
 
             // 6 containment beams stopping cleanly on the outer shell of the sphere
             for (int c = 0; c != 6; c++) {
-                double ang = c * (Math.PI / 3.0) + (Math.PI / 6.0);
+                double ang = c * (Math.PI / 3.0);
                 float tx = (float)(Math.cos(ang) * 3.6f);
                 float tz = (float)(Math.sin(ang) * 3.6f);
                 float ty = 5.8f;

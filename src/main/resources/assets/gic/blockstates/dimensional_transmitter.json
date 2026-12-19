@@ -1,1 +1,1 @@
-{"variants":{"facing=north":{"model":"gic:block/machine/dimensional_transmitter"},"facing=south":{"model":"gic:block/machine/dimensional_transmitter","y":180},"facing=west":{"model":"gic:block/machine/dimensional_transmitter","y":270},"facing=east":{"model":"gic:block/machine/dimensional_transmitter","y":90}}}
+{"variants":{"":{"model":"gic:block/machine/dimensional_transmitter"}}}

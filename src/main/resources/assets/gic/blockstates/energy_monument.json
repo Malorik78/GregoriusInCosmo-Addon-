@@ -1,1 +1,1 @@
-{"variants":{"facing=north":{"model":"gic:block/machine/energy_monument"},"facing=south":{"model":"gic:block/machine/energy_monument","y":180},"facing=west":{"model":"gic:block/machine/energy_monument","y":270},"facing=east":{"model":"gic:block/machine/energy_monument","y":90}}}
+{"variants":{"":{"model":"gic:block/machine/energy_monument"}}}

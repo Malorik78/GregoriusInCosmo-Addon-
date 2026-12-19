@@ -8,8 +8,9 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.RegisterEvent;
 @Mod("gic")
 public class GregoriusCosmoMod {
-public GregoriusCosmoMod(IEventBus bus) {
+    public GregoriusCosmoMod(IEventBus bus) {
 GregoriusCosmoAddon.REGISTRATE.registerEventListeners(bus);
+        bus.addListener(MESingularityBridge::registerCapabilities);
 bus.addListener(EventPriority.HIGHEST, RegisterEvent.class, e -> {
 if (e.getRegistryKey().equals(com.gregtechceu.gtceu.api.registry.GTRegistries.MATERIAL_REGISTRY)) AstroMaterials.register();
             if (e.getRegistryKey().equals(Registries.BLOCK)) GregoriusCosmoAddon.initMachines();

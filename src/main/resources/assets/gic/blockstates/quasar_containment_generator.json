@@ -1,1 +1,1 @@
-{"variants":{"facing=north":{"model":"gic:block/machine/quasar_containment_generator"},"facing=south":{"model":"gic:block/machine/quasar_containment_generator","y":180},"facing=west":{"model":"gic:block/machine/quasar_containment_generator","y":270},"facing=east":{"model":"gic:block/machine/quasar_containment_generator","y":90}}}
+{"variants":{"":{"model":"gic:block/machine/quasar_containment_generator"}}}

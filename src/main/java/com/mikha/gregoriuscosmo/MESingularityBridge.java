@@ -40,6 +40,14 @@ public class MESingularityBridge {
     private static final UUID DEFAULT_OWNER = UUID.fromString("00000000-0000-0000-0000-000000000001");
     public static MachineDefinition ME_SINGULARITY_BRIDGE;
 
+        public static void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        if (ME_SINGULARITY_BRIDGE == null) return;
+        event.registerBlockEntity(appeng.api.AECapabilities.IN_WORLD_GRID_NODE_HOST, ME_SINGULARITY_BRIDGE.getBlockEntityType(), (be, side) -> {
+            if (be instanceof IMachineBlockEntity mbe && mbe.getMetaMachine() instanceof MESingularityBridgeMachine bm) return bm;
+            return null;
+        });
+    }
+
     public static void register(GTRegistrate reg) {
         ME_SINGULARITY_BRIDGE = reg.machine("me_singularity_bridge", MESingularityBridgeMachine::new)
                 .langValue("ME Singularity Storage Bridge")
@@ -49,7 +57,7 @@ public class MESingularityBridge {
                 .register();
     }
 
-    public static class MESingularityBridgeMachine extends MultiblockPartMachine implements IStorageProvider, MEStorage {
+    public static class MESingularityBridgeMachine extends MultiblockPartMachine implements IStorageProvider, MEStorage, appeng.api.networking.IInWorldGridNodeHost {
         private final IManagedGridNode mainNode;
                 
         public MESingularityBridgeMachine(IMachineBlockEntity holder) {
@@ -58,6 +66,7 @@ public class MESingularityBridge {
                         @Override public void onSaveChanges(MESingularityBridgeMachine o, IGridNode n) {}
                     })
                     .setFlags(GridFlags.REQUIRE_CHANNEL)
+                    .setExposedOnSides(java.util.EnumSet.allOf(net.minecraft.core.Direction.class))
                     .setIdlePowerUsage(16.0)
                     .addService(IStorageProvider.class, this)
                     .setVisualRepresentation(new ItemStack(holder.self().getBlockState().getBlock()));
@@ -65,6 +74,7 @@ public class MESingularityBridge {
 
         @Override public void onLoad() { super.onLoad(); if (!isRemote()) mainNode.create(getLevel(), getPos()); }
         @Override public void onUnload() { super.onUnload(); mainNode.destroy(); }
+        @Override public appeng.api.networking.IGridNode getGridNode(net.minecraft.core.Direction dir) { return mainNode.getNode(); }
         @Override public void mountInventories(IStorageMounts mounts) { mounts.mount(this, 100); }
         @Override public Component getDescription() { return Component.translatable("block.gic.me_singularity_bridge"); }
 
