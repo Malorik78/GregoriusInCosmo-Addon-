@@ -110,5 +110,14 @@ public class AstroRecipes {
                 .inputFluids(AstroMaterials.SINGULAR_QUASAR_FUEL.getFluid(100))
                 .outputFluids(AstroMaterials.DEGENERATE_QUASAR_PLASMA.getFluid(FluidStorageKeys.PLASMA, 120))
                 .duration(160).EUt(-GTValues.V[GTValues.UHV] * 8).save(provider);
+
+        PlanetaryCoreDrill.PLANETARY_CORE_DRILLING.recipeBuilder("test_planetary_core_drill")
+                .circuitMeta(1)
+                .outputItems(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Naquadah, 64))
+                .outputItems(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Uranium238, 64))
+                .outputFluids(GTMaterials.Lava.getFluid(16000))
+                .duration(100)
+                .EUt(GTValues.VA[GTValues.UHV])
+                .save(provider);
     }
 }
