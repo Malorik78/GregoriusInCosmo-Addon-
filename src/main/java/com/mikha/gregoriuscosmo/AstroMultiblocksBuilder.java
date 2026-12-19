@@ -1,4 +1,5 @@
 package com.mikha.gregoriuscosmo;
+import com.gregtechceu.gtceu.api.machine.RotationState;
 
 import com.crist.celestech.astro.TipoAstro;
 import com.crist.celestech.cliente.astro.AstroAnimable;
@@ -39,6 +40,24 @@ public class AstroMultiblocksBuilder {
     public static GTRecipeType QUASAR_GENERATOR_RECIPES, STELLAR_SPLITTER_RECIPES, NEBULA_CONDENSER_RECIPES, DARK_MATTER_EXTRACTOR_RECIPES, HADRON_COLLIDER_RECIPES, ORBITAL_SIPHON_RECIPES;
     public static MultiblockMachineDefinition QUASAR_GENERATOR, STELLAR_SPLITTER, NEBULA_CONDENSER, DARK_MATTER_EXTRACTOR, HADRON_COLLIDER, ORBITAL_SIPHON, SINGULARITY_STORAGE;
 
+        public static FactoryBlockPattern loadPatternVertical(String path) {
+        try (var is = AstroMultiblocksBuilder.class.getResourceAsStream(path);
+             var br = new java.io.BufferedReader(new java.io.InputStreamReader(is, java.nio.charset.StandardCharsets.UTF_8))) {
+            var pattern = FactoryBlockPattern.start(
+                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.RIGHT,
+                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.UP,
+                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.BACK
+            );
+            String line;
+            while ((line = br.readLine()) != null) {
+                line = line.trim();
+                if (!line.isEmpty()) pattern.aisle(line.split(","));
+            }
+            return pattern;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load vertical pattern: " + path, e);
+        }
+    }
     public static FactoryBlockPattern loadPattern(String path) {
         FactoryBlockPattern pat = FactoryBlockPattern.start();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(AstroMultiblocksBuilder.class.getResourceAsStream(path), StandardCharsets.UTF_8))) {
@@ -58,6 +77,7 @@ public class AstroMultiblocksBuilder {
         QUASAR_GENERATOR = reg.multiblock("quasar_containment_generator", QuasarMachine::new)
                 .langValue("Квазар-генератор в кольцах")
                 .recipeTypes(QUASAR_GENERATOR_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/quasar_ring_shape.txt")
@@ -72,6 +92,7 @@ public class AstroMultiblocksBuilder {
         STELLAR_SPLITTER = reg.multiblock("stellar_splitter", StellarSplitterMachine::new)
                 .langValue("Звёздный инкубатор и лазерный расщепитель")
                 .recipeTypes(STELLAR_SPLITTER_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/stellar_splitter_shape.txt")
@@ -86,6 +107,7 @@ public class AstroMultiblocksBuilder {
         NEBULA_CONDENSER = reg.multiblock("nebula_condenser", NebulaCondenserMachine::new)
                 .langValue("Nebula & Stardust Condenser")
                 .recipeTypes(NEBULA_CONDENSER_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/nebula_condenser_shape.txt")
@@ -103,6 +125,7 @@ public class AstroMultiblocksBuilder {
         DARK_MATTER_EXTRACTOR = reg.multiblock("dark_matter_extractor", DarkMatterExtractorMachine::new)
                 .langValue("Dark Matter & Antimatter Extractor")
                 .recipeTypes(DARK_MATTER_EXTRACTOR_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/dark_matter_extractor_shape.txt")
@@ -120,6 +143,7 @@ public class AstroMultiblocksBuilder {
         HADRON_COLLIDER = reg.multiblock("hadron_collider", HadronColliderMachine::new)
                 .langValue("Large Hadron Collider")
                 .recipeTypes(HADRON_COLLIDER_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/hadron_collider_shape.txt")
@@ -137,6 +161,7 @@ public class AstroMultiblocksBuilder {
         ORBITAL_SIPHON = reg.multiblock("orbital_siphon", OrbitalSiphonMachine::new)
                 .langValue("Orbital Gas & Plasma Siphon")
                 .recipeTypes(ORBITAL_SIPHON_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/orbital_siphon_shape.txt")
@@ -154,6 +179,7 @@ public class AstroMultiblocksBuilder {
         SINGULARITY_STORAGE = reg.multiblock("singularity_storage", SingularityStorageMachine::new)
                 .langValue("Singularity Storage")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES).alwaysTryModifyRecipe(false)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> loadPattern("/assets/gic/singularity_storage_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))

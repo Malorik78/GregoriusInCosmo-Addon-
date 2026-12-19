@@ -1,4 +1,5 @@
 package com.mikha.gregoriuscosmo;
+import com.gregtechceu.gtceu.api.machine.RotationState;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
@@ -81,6 +82,7 @@ public class WirelessGridMultiblocks {
         ENERGY_MONUMENT = reg.multiblock("energy_monument", EnergyMonumentMachine::new)
                 .langValue("Quantum Energy Monument")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> FactoryBlockPattern.start()
                         .aisle("CCCCC", "CGGGC", "CGGGC", "CGGGC", "CGGGC", "CGGGC", "CGGGC", "CCCCC")
@@ -101,6 +103,7 @@ public class WirelessGridMultiblocks {
         ENERGY_DIFFUSER_CUBE = reg.multiblock("energy_diffuser_cube", EnergyDiffuserMachine::new)
                 .langValue("Energy Diffuser & Step-Down Cube")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> FactoryBlockPattern.start()
                         .aisle("CCC", "CGC", "CCC")
@@ -118,6 +121,7 @@ public class WirelessGridMultiblocks {
         DIMENSIONAL_TRANSMITTER = reg.multiblock("dimensional_transmitter", DimensionalTransmitterMachine::new)
                 .langValue("Dimensional Transmitter Rack")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> FactoryBlockPattern.start()
                         .aisle("C", "F", "G", "F", "C")
@@ -134,6 +138,7 @@ public class WirelessGridMultiblocks {
         DIMENSIONAL_RECEIVER = reg.multiblock("dimensional_receiver", DimensionalReceiverMachine::new)
                 .langValue("Dimensional Receiver Rack")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> FactoryBlockPattern.start()
                         .aisle("C", "F", "G", "F", "C")
