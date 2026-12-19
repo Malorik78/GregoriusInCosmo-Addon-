@@ -113,8 +113,8 @@ public class AstroRecipes {
 
         PlanetaryCoreDrill.PLANETARY_CORE_DRILLING.recipeBuilder("test_planetary_core_drill")
                 .circuitMeta(1)
-                .outputItems(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Naquadah, 64))
-                .outputItems(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Uranium238, 64))
+                .outputItems(TagPrefix.dust, GTMaterials.Naquadah, 64)
+                .outputItems(TagPrefix.dust, GTMaterials.Uranium238, 64)
                 .outputFluids(GTMaterials.Lava.getFluid(16000))
                 .duration(100)
                 .EUt(GTValues.VA[GTValues.UHV])
