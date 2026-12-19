@@ -1,5 +1,4 @@
 package com.mikha.gregoriuscosmo;
-import com.lowdragmc.lowdraglib.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -32,7 +31,7 @@ public class AstroFusionMultiblocks {
     public static MultiblockMachineDefinition MEGA_FUSION_MK2;
     public static MultiblockMachineDefinition MEGA_FUSION_MK3;
 
-    private static BlockPattern stdTorusPattern(MultiblockMachineDefinition def) {
+    private static java.util.function.Function<MultiblockMachineDefinition, com.gregtechceu.gtceu.api.pattern.BlockPattern> stdTorus() { return def ->
         return FactoryBlockPattern.start()
                 .aisle("---------------", "------CGC------", "---------------")
                 .aisle("------CGC------", "----CC---CC----", "------CGC------")
@@ -53,8 +52,7 @@ public class AstroFusionMultiblocks {
                 .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.abilities(PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS, PartAbility.INPUT_ENERGY)))
                 .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()).or(Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get())))
                 .where('-', Predicates.any())
-                .build();
-    }
+                .build(); }
 
     public static void registerAll(GTRegistrate reg) {
         FUSION_MK4 = reg.multiblock("fusion_reactor_mk4", h -> new FusionReactorMachine(h, GTValues.UEV))
@@ -62,7 +60,7 @@ public class AstroFusionMultiblocks {
                 .rotationState(RotationState.ALL)
                 .recipeTypes(GTRecipeTypes.FUSION_RECIPES)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
-                .pattern(AstroFusionMultiblocks::stdTorusPattern)
+                .pattern(stdTorus())
                 .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .register();
 
@@ -71,7 +69,7 @@ public class AstroFusionMultiblocks {
                 .rotationState(RotationState.ALL)
                 .recipeTypes(GTRecipeTypes.FUSION_RECIPES)
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
-                .pattern(AstroFusionMultiblocks::stdTorusPattern)
+                .pattern(stdTorus())
                 .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .register();
 
