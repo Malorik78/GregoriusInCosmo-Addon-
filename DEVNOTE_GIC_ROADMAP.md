@@ -1,9 +1,20 @@
+# Gregorius in Cosmo (gic) - Master Roadmap (v1.0.9+)
 
-# === ROADMAP GIC v1.0.7+ ===
-1. DONE: 6 Mega-Multiblocks (Orbital Siphon, Hadron Collider, Nebula Condenser, Stellar Splitter, Dark Matter Extractor, Quasar Generator), 19 AstroMaterials, Mega-Scale AstroRecipes, Item Models, EN/RU Lang.
-2. NEXT A: Wireless EU Cloud (BigInteger per player/team UUID, cross-dimension, Wireless Input/Output Hatches UHV-OpV, replaces Draconic energy network).
-3. NEXT B: Quantum Singularity Vault (infinite stackable items without heavy NBT + infinite fluids/plasmas; Quantum Uplink Output Hatch/Bus, Quantum Downlink Input Hatch/Bus with filter, AE2 ME Quantum Bridge Interface; compact crystalline/ring aesthetic).
-4. NEXT C: Compact UEV -> UIV -> UXV -> OpV progression (Fusion MK-4, MK-5 & Mega Fusion; 1 alloy + 1 circuit line + 1 coil/casing tier per era to upgrade existing 6 giants; multi-output Stellar Splitter; safe 100-400t cycle times for servers; final Unbound world bindings).
+## Completed Core Systems (v1.0.9)
+- 17 Multiblocks built (7 Cosmic Mega-Machines, 4 Wireless Energy Grid structures, Fusion MK-4/MK-5, Mega Fusion MK-I/II/III, Planetary Core Drill).
+- Singularity Storage (BigInteger items & fluids) + 32-slot Uplink/Downlink hatches + 1:1 AE2 Storage Bus Bridge.
+- Wireless EU Grid (Quantum Energy Monument 64A out, Step-Down Diffuser Cubes x4 amps/tier, Dimensional Transmitter/Receiver Racks, Configurable Wireless Hatches & Cable Tap, K/M/G/T/P/E units).
 
-5. DONE (v1.0.9): Wireless EU Grid on BigInteger (WirelessGridData, Quantum Energy Monument 5x8x5 with 64A out & lightning render, Energy Diffuser Cube 3x3x3 with x4 amps/tier-down rule, Dimensional Transmitter/Receiver Racks 2x5x2 with beacon hatches, Configurable Wireless Dynamo/Energy Hatches, Wireless Cable Tap, Grid Control Terminal).
-6. NEXT: Test v1.0.9 Wireless Energy Grid in-game -> Compact UEV-OpV progression (Fusion MK-4/MK-5 + Mega Fusion, 1 alloy + 1 circuit + 1 coil/casing per era) -> Unbound planetary bindings & final survival recipes.
+## Next Steps (Priority Order)
+1. **Controller 3D Assets & Models**: Extract real GTCEu/GCYM controller block models and front overlays from `gtceu-1.21.1-7.0.2.jar` so all controllers render cleanly with active/paused states and true directional rotation without Z-fighting.
+2. **Planetary Core Drill Orientation**: Re-align drill controller/axis using native GTCEu controller assets so it stands upright cleanly.
+3. **Nuclear Control Style Info Panels**: Flat wall-mounted industrial displays (1x1 & multi-block screens) + Telemetry Sensor Card to display machine status, progress, EU/t, and storage.
+4. **2 Endgame Mega-Assemblers (UEV -> OpV)**:
+   - Component Mega-Assembler (single 32-slot input bus, no 16-bus sequential clutter).
+   - Quantum Circuit Mega-Assembler (single 32-slot input bus).
+5. **Progression Materials, Coils, Casings & Recipes**:
+   - Tiered alloys, plasmas, coils, and casings for UEV / UIV / UXV / OpV.
+   - Mid-game cosmic unlock (EV-LuV: Singularity Storage, Energy Monument, Orbital Siphon).
+   - Unbound planetary resource bindings & space suit life-support integration (GT / MekaSuit).
+6. **Quest Line & Open Beta**: Build FTB Quests progression chain -> Open Beta release.
+7. **Separate Addon (`GregTech Kinetics`)**: Standalone Create <-> GTCEu early-game kinetic bridge (kept separate so `gic` has zero hard dependency on Create).
