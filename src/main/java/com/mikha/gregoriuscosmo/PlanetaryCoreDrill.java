@@ -166,7 +166,7 @@ public class PlanetaryCoreDrill {
                         .duration(40)
                         .EUt(GTValues.VA[GTValues.UHV])
                         .build();
-                boreStep = applyOverclockAndParallel(m, boreStep);
+                ModifierFunction ocBore = GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(OverclockingLogic.PERFECT_OVERCLOCK).getModifier(m, boreStep); if (ocBore != null) boreStep = ocBore.apply(boreStep);
                 if (RecipeHelper.matchContents(m, boreStep).isSuccess()) return boreStep;
                 return null;
             }
