@@ -141,7 +141,9 @@ public class PlanetaryCoreDrill {
             changed = true;
         }
         if (changed) rm.replaceRecipes(list);
-    }rn    public static class PlanetaryCoreDrillLogic extends RecipeLogic {
+    }
+
+    public static class PlanetaryCoreDrillLogic extends RecipeLogic {
         public PlanetaryCoreDrillLogic(PlanetaryCoreDrillMachine machine) {
             super(machine);
         }

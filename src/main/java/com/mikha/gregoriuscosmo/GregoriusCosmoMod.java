@@ -9,7 +9,8 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @Mod("gic")
 public class GregoriusCosmoMod {
     public GregoriusCosmoMod(IEventBus bus) {
-GregoriusCosmoAddon.REGISTRATE.registerEventListeners(bus);rn        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent ev) -> PlanetaryCoreDrill.registerEmiRecipes(ev.getServer().getRecipeManager()));
+GregoriusCosmoAddon.REGISTRATE.registerEventListeners(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent ev) -> PlanetaryCoreDrill.registerEmiRecipes(ev.getServer().getRecipeManager()));
         bus.addListener(MESingularityBridge::registerCapabilities);
 bus.addListener(EventPriority.HIGHEST, RegisterEvent.class, e -> {
 if (e.getRegistryKey().equals(com.gregtechceu.gtceu.api.registry.GTRegistries.MATERIAL_REGISTRY)) AstroMaterials.register();
