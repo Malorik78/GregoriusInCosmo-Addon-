@@ -52,6 +52,7 @@ public class GregoriusCosmoAddon implements IGTAddon {
 
     @Override
     public void gtInitComplete() {}
+    @Override public void registerMachines() { initMachines(); }
     @Override public void addRecipes(net.minecraft.data.recipes.RecipeOutput provider) { AstroRecipes.init(provider); }
     
 }

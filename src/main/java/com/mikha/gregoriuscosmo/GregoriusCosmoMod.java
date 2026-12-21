@@ -10,7 +10,6 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 @Mod("gic")
 public class GregoriusCosmoMod {
     public GregoriusCosmoMod(IEventBus bus) {
-        GregoriusCosmoAddon.initMachines();
         GregoriusCosmoAddon.REGISTRATE.registerEventListeners(bus);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent ev) -> PlanetaryCoreDrill.registerEmiRecipes(ev.getServer().getRecipeManager()));
 
