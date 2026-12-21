@@ -229,7 +229,7 @@ this.duration = 0;
 }
 public static class PlanetaryCoreDrillMachine extends WorkableElectricMultiblockMachine {
 protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(PlanetaryCoreDrillMachine.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
-public static final Set INSTANCES = Collections.newSetFromMap(new ConcurrentHashMap<>());
+public static final Set<PlanetaryCoreDrillMachine> INSTANCES = Collections.newSetFromMap(new ConcurrentHashMap<>());
 @Persisted @DescSynced public boolean shaftBored = false;
 @Persisted @DescSynced public int currentBoreY = Integer.MIN_VALUE;
 public PlanetaryCoreDrillMachine(IMachineBlockEntity holder) {
@@ -290,7 +290,7 @@ if (other != this && other.getLevel() == lvl && other.isFormed() && other.isActi
 return false;
 }
 @Override
-public void addDisplayText(List textList) {
+public void addDisplayText(List<Component> textList) {
 super.addDisplayText(textList);
 MultiblockDiagnostics.appendErrorInfo(this, textList);
 if (isForbiddenDimension()) {
@@ -331,14 +331,14 @@ float depth = -360.0f;
 for (int j = 0; j < 32; j++) {
 float a0 = (float)(2.0 * Math.PI * j / 32), a1 = (float)(2.0 * Math.PI * (j + 1) / 32);
 float c0 = (float)Math.cos(a0), s0 = (float)Math.sin(a0), c1 = (float)Math.cos(a1), s1 = (float)Math.sin(a1);
-vcGlow.addVertex(mat, rInc0, 0f, rIns0).setColor(255,250,220,255).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, rInc0, depth, rIns0).setColor(255,205,100,255).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, rInc1, depth, rIns1).setColor(255,205,100,255).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, rInc1, 0f, rIns1).setColor(255,250,220,255).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, rOutc0, 0f, rOuts0).setColor(60,210,255,145).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, rOutc0, depth, rOuts0).setColor(255,120,30,120).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, rOutc1, depth, rOuts1).setColor(255,120,30,120).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
-vcGlow.addVertex(mat, rOutc1, 0f, rOuts1).setColor(60,210,255,145).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+vcGlow.addVertex(mat, rIn*c0, 0f, rIn*s0).setColor(255,250,220,255).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+vcGlow.addVertex(mat, rIn*c0, depth, rIn*s0).setColor(255,205,100,255).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+vcGlow.addVertex(mat, rIn*c1, depth, rIn*s1).setColor(255,205,100,255).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+vcGlow.addVertex(mat, rIn*c1, 0f, rIn*s1).setColor(255,250,220,255).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+vcGlow.addVertex(mat, rOut*c0, 0f, rOut*s0).setColor(60,210,255,145).setUv(0,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+vcGlow.addVertex(mat, rOut*c0, depth, rOut*s0).setColor(255,120,30,120).setUv(0,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+vcGlow.addVertex(mat, rOut*c1, depth, rOut*s1).setColor(255,120,30,120).setUv(1,1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
+vcGlow.addVertex(mat, rOut*c1, 0f, rOut*s1).setColor(60,210,255,145).setUv(1,0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(ps.last(),0,1,0);
 }
 ps.popPose();
 }
