@@ -53,5 +53,6 @@
     "block.gic.mega_fusion_mk3":  "Mega Fusion Reactor MK-III",
     "block.gic.planetary_core_drill":  "Planetary Core Drill",
     "gic.planetary_core_drilling":  "Planetary Core Drilling",
-    "itemGroup.gic.main":  "Gregorius in Cosmo"
+    "itemGroup.gic.main":  "Gregorius in Cosmo",
+    "recipe_type.gtceu.planetary_core_drilling":  "Planetary Core Drilling"
 }

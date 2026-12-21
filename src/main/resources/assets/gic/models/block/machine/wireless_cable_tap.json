@@ -13,10 +13,9 @@
                                                                              "overlay":  "gtceu:block/overlay/machine/overlay_energy_16a_out",
                                                                              "bottom":  "gtceu:block/casings/voltage/opv/bottom",
                                                                              "top":  "gtceu:block/casings/voltage/opv/top",
-                                                                             "side":  "gtceu:block/casings/voltage/opv/side",
-                                                                             "overlay_emissive":  "gtceu:block/overlay/machine/overlay_energy_16a_out_emissive"
+                                                                             "side":  "gtceu:block/casings/voltage/opv/side"
                                                                          },
-                                                            "parent":  "gtceu:block/machine/template/part/hatch_machine_emissive"
+                                                            "parent":  "gtceu:block/machine/template/part/hatch_machine"
                                                         }
                                           },
                      "is_painted=true":  {
@@ -25,10 +24,9 @@
                                                                             "overlay":  "gtceu:block/overlay/machine/overlay_energy_16a_out",
                                                                             "bottom":  "gtceu:block/casings/voltage/opv/bottom",
                                                                             "top":  "gtceu:block/casings/voltage/opv/top",
-                                                                            "side":  "gtceu:block/casings/voltage/opv/side",
-                                                                            "overlay_emissive":  "gtceu:block/overlay/machine/overlay_energy_16a_out_emissive"
+                                                                            "side":  "gtceu:block/casings/voltage/opv/side"
                                                                         },
-                                                           "parent":  "gtceu:block/machine/template/part/hatch_machine_emissive_color_ring"
+                                                           "parent":  "gtceu:block/machine/template/part/hatch_machine_color_ring"
                                                        }
                                          }
                  },
