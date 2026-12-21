@@ -115,7 +115,7 @@ public class PlanetaryCoreDrill {
         var vcGlow = buf.getBuffer(RenderType.entityTranslucentEmissive(ResourceLocation.parse("minecraft:textures/misc/white.png")));
 
         for (PlanetaryCoreDrillMachine m : PlanetaryCoreDrillMachine.INSTANCES) {
-            if (m.getLevel() != mc.level || !m.isFormed() || m.isForbiddenDimension()) continue;
+            if (m.getLevel() != mc.level || !m.isFormed() || !m.isActive() || m.isForbiddenDimension()) continue;
             var pos = m.getPos();
             ps.pushPose();
             ps.translate(pos.getX() + 0.5 - cam.x, pos.getY() - 9.0 - cam.y, pos.getZ() + 0.5 - cam.z);
