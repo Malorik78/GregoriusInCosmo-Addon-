@@ -1,0 +1,18 @@
+{
+  "type": "gtceu:planetary_core_drilling",
+  "duration": 100,
+  "inputs": {},
+  "outputs": {
+    "item": [
+      { "chance": 10000, "maxChance": 10000, "tierChanceBoost": 0, "content": { "type": "gtceu:sized", "count": 64, "ingredient": { "tag": "c:dusts/naquadah" } } },
+      { "chance": 10000, "maxChance": 10000, "tierChanceBoost": 0, "content": { "type": "gtceu:sized", "count": 64, "ingredient": { "tag": "c:dusts/uranium_238" } } }
+    ],
+    "fluid": [
+      { "chance": 10000, "maxChance": 10000, "tierChanceBoost": 0, "content": { "value": [ { "fluid": "minecraft:lava" } ], "amount": 16000 } }
+    ]
+  },
+  "tickInputs": {
+    "eu": [ { "chance": 10000, "maxChance": 10000, "tierChanceBoost": 0, "content": 1966080 } ]
+  },
+  "tickOutputs": {}
+}
