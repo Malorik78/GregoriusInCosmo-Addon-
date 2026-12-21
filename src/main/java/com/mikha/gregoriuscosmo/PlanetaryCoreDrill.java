@@ -50,8 +50,8 @@ public class PlanetaryCoreDrill {
         var id = ResourceLocation.fromNamespaceAndPath("gic", "planetary_core_drilling/test_core_drill");
         if (rm.byKey(id).isPresent()) return;
         var recipe = PLANETARY_CORE_DRILLING.recipeBuilder(id)
-                .outputItems(com.gregtechceu.gtceu.common.data.GTMaterials.Naquadah.getOreByProduct(0, com.gregtechceu.gtceu.common.data.GTMaterials.Naquadah))
-                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Lava.getFluid(16000))
+                .outputItems(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_GOLD, 64))
+                .outputFluids(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 16000))
                 .duration(100)
                 .EUt(com.gregtechceu.gtceu.api.GTValues.VA[com.gregtechceu.gtceu.api.GTValues.UHV])
                 .buildRawRecipe();
