@@ -49,14 +49,13 @@ public class PlanetaryCoreDrill {
         var rm = event.getServer().getRecipeManager();
         var id = ResourceLocation.fromNamespaceAndPath("gic", "planetary_core_drilling/test_core_drill");
         if (rm.byKey(id).isPresent()) return;
-        var recipe = PLANETARY_CORE_DRILLING.recipeBuilder(id)
+        var list = new java.util.ArrayList<net.minecraft.world.item.crafting.RecipeHolder<?>>(rm.getRecipes());
+        PLANETARY_CORE_DRILLING.recipeBuilder(id)
                 .outputItems(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_GOLD, 64))
                 .outputFluids(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 16000))
                 .duration(100)
                 .EUt(com.gregtechceu.gtceu.api.GTValues.VA[com.gregtechceu.gtceu.api.GTValues.UHV])
-                .buildRawRecipe();
-        var list = new java.util.ArrayList<net.minecraft.world.item.crafting.RecipeHolder<?>>(rm.getRecipes());
-        list.add(new net.minecraft.world.item.crafting.RecipeHolder<>(id, recipe));
+                .save(out -> list.add(new net.minecraft.world.item.crafting.RecipeHolder<>(out.id(), out.recipe())));
         rm.replaceRecipes(list);
     }
 
