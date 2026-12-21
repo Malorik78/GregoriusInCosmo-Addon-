@@ -55,7 +55,12 @@ public class PlanetaryCoreDrill {
                 .outputFluids(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 16000))
                 .duration(100)
                 .EUt(com.gregtechceu.gtceu.api.GTValues.VA[com.gregtechceu.gtceu.api.GTValues.UHV])
-                .save(out -> list.add(new net.minecraft.world.item.crafting.RecipeHolder<>(out.id(), out.recipe())));
+                .save(new net.minecraft.data.recipes.RecipeOutput() {
+                    @Override public void accept(ResourceLocation rid, net.minecraft.world.item.crafting.Recipe<?> r, @Nullable net.minecraft.advancements.AdvancementHolder adv, net.neoforged.neoforge.common.conditions.ICondition... conds) {
+                        list.add(new net.minecraft.world.item.crafting.RecipeHolder<>(rid, r));
+                    }
+                    @Override public net.minecraft.advancements.Advancement.Builder advancement() { return net.minecraft.advancements.Advancement.Builder.recipeAdvancement(); }
+                });
         rm.replaceRecipes(list);
     }
 
