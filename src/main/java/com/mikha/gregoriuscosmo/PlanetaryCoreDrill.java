@@ -81,7 +81,7 @@ public class PlanetaryCoreDrill {
                 .pattern(def -> AstroMultiblocksBuilder.loadPattern("/assets/gic/planetary_core_drill_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
                         .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()))
-                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.abilities(PartAbility.IMPORT_ITEMS, PartAbility.EXPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS, PartAbility.INPUT_ENERGY, PartAbility.MAINTENANCE, PartAbility.PARALLEL_HATCH)))
+                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.abilities(PartAbility.IMPORT_ITEMS, PartAbility.EXPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS, PartAbility.MAINTENANCE, PartAbility.PARALLEL_HATCH)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
