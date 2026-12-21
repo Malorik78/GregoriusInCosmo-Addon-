@@ -25,6 +25,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -105,7 +106,7 @@ public class WirelessGridParts {
         }
 
         @Override public void onLoad() { super.onLoad(); if (!isRemote()) sub = subscribeServerTick(sub, this::pushToCloud); }
-        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
+        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
 
         private void pushToCloud() {
             if (!(getLevel() instanceof ServerLevel sl)) return;
@@ -120,13 +121,13 @@ public class WirelessGridParts {
     }
 
     public static class WirelessEnergyHatch extends TieredIOPartMachine implements IUIMachine {
-        private net.minecraft.world.level.ChunkPos forcedChunk = null;
         protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(WirelessEnergyHatch.class, TieredIOPartMachine.MANAGED_FIELD_HOLDER);
         public final NotifiableEnergyContainer energyContainer;
         @Persisted public int selectedTier = GTValues.UHV;
         @Persisted public int selectedAmps = 16;
         @Persisted public String sourceNodeId = "";
         private TickableSubscription sub;
+        private ChunkPos forcedChunk = null;
 
         public WirelessEnergyHatch(IMachineBlockEntity holder) {
             super(holder, GTValues.OpV, IO.IN);
@@ -148,12 +149,27 @@ public class WirelessGridParts {
         }
 
         @Override public ManagedFieldHolder getFieldHolder() { return MANAGED_FIELD_HOLDER; }
-        @Override public void onLoad() {
+
+        @Override
+        public void onLoad() {
             super.onLoad();
             applyConfigToContainer();
-            if (!isRemote() && getLevel() instanceof ServerLevel sl) { forcedChunk = new net.minecraft.world.level.ChunkPos(getPos()); sl.setChunkForced(forcedChunk.x, forcedChunk.z, true); sub = subscribeServerTick(sub, this::pullFromCloud); }
+            if (!isRemote() && getLevel() instanceof ServerLevel sl) {
+                forcedChunk = new ChunkPos(getPos());
+                sl.setChunkForced(forcedChunk.x, forcedChunk.z, true);
+                sub = subscribeServerTick(sub, this::pullFromCloud);
+            }
         }
-        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
+
+        @Override
+        public void onUnload() {
+            super.onUnload();
+            if (sub != null) { sub.unsubscribe(); sub = null; }
+            if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) {
+                sl.setChunkForced(forcedChunk.x, forcedChunk.z, false);
+                forcedChunk = null;
+            }
+        }
 
         private void pullFromCloud() {
             if (!(getLevel() instanceof ServerLevel sl)) return;
@@ -167,16 +183,15 @@ public class WirelessGridParts {
             long ampsToDraw = Math.min(selectedAmps, (need + v - 1) / v);
             if (ampsToDraw <= 0) return;
             long pulled = WirelessGridData.get(sl).drawEnergy(ownerOf(holder), sl.dimension().location(), sl.getGameTime(), sourceNodeId, selectedTier, ampsToDraw);
-            if (pulled > 0) energyContainer.addEnergy(pulled);
-        }
-
-        @Override
-        public ModularUI createUI(Player player) {
-            var root = new WidgetGroup(0, 0, 220, 155);
-            root.setBackground(GuiTextures.BACKGROUND);
-            root.addWidget(new LabelWidget(10, 8, "Wireless Energy Hatch Config"));
-            var panel = new WidgetGroup(8, 24, 204, 66);
-            panel.setBackground(GuiTextures.DISPLAY);
+if (pulled > 0) energyContainer.addEnergy(pulled);
+}
+@Override
+public ModularUI createUI(Player player) {
+var root = new WidgetGroup(0, 0, 220, 155);
+root.setBackground(GuiTextures.BACKGROUND);
+root.addWidget(new LabelWidget(10, 8, "Wireless Energy Hatch Config"));
+var panel = new WidgetGroup(8, 24, 204, 66);
+panel.setBackground(GuiTextures.DISPLAY);
 panel.addWidget(new ComponentPanelWidget(6, 6, list -> {
 list.add(Component.literal("Voltage: " + GTValues.VN[selectedTier] + " (" + formatUnits(GTValues.V[selectedTier]) + "EU/t)").withStyle(ChatFormatting.AQUA));
 list.add(Component.literal("Amperage: " + selectedAmps + " A (" + formatUnits(GTValues.V[selectedTier] * selectedAmps) + "EU/t)").withStyle(ChatFormatting.GREEN));
@@ -226,7 +241,7 @@ return c;
 @Override public boolean isEnergyEmitter() { return !inputMode; }
 @Override public ManagedFieldHolder getFieldHolder() { return MANAGED_FIELD_HOLDER; }
 @Override public void onLoad() { super.onLoad(); if (!isRemote()) sub = subscribeServerTick(sub, this::syncCables); }
-@Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
+@Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
 private void syncCables() {
 if (!(getLevel() instanceof ServerLevel sl)) return;
 long vTier = GTValues.V[selectedTier];
