@@ -45,6 +45,21 @@ public class PlanetaryCoreDrill {
     public static GTRecipeType PLANETARY_CORE_DRILLING;
     public static MultiblockMachineDefinition PLANETARY_CORE_DRILL;
 
+        public static void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
+        var rm = event.getServer().getRecipeManager();
+        var id = ResourceLocation.fromNamespaceAndPath("gic", "planetary_core_drilling/test_core_drill");
+        if (rm.byKey(id).isPresent()) return;
+        var recipe = PLANETARY_CORE_DRILLING.recipeBuilder(id)
+                .outputItems(com.gregtechceu.gtceu.common.data.GTMaterials.Naquadah.getOreByProduct(0, com.gregtechceu.gtceu.common.data.GTMaterials.Naquadah))
+                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Lava.getFluid(16000))
+                .duration(100)
+                .EUt(com.gregtechceu.gtceu.api.GTValues.VA[com.gregtechceu.gtceu.api.GTValues.UHV])
+                .buildRawRecipe();
+        var list = new java.util.ArrayList<net.minecraft.world.item.crafting.RecipeHolder<?>>(rm.getRecipes());
+        list.add(new net.minecraft.world.item.crafting.RecipeHolder<>(id, recipe));
+        rm.replaceRecipes(list);
+    }
+
     public static void registerAll(GTRegistrate reg) {
         PLANETARY_CORE_DRILLING = GTRecipeTypes.register("planetary_core_drilling", GTRecipeTypes.MULTIBLOCK)
                 .setMaxIOSize(3, 9, 3, 6)
