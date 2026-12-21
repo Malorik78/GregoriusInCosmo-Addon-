@@ -916,7 +916,7 @@ ps.popPose();
             textPanel.setBackground(com.gregtechceu.gtceu.api.gui.GuiTextures.DISPLAY);
             textPanel.addWidget(new com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget(8, 8, list -> {
                 if (!isFormed()) {
-                    list.add(net.minecraft.network.chat.Component.literal("Structure: NOT FORMED").withStyle(net.minecraft.ChatFormatting.RED));
+                    list.add(net.minecraft.network.chat.Component.literal("Structure: NOT FORMED").withStyle(net.minecraft.ChatFormatting.RED)); MultiblockDiagnostics.appendErrorInfo(this, list);
                     return;
                 }
                 list.add(net.minecraft.network.chat.Component.literal("Status: SINGULARITY STABILIZED").withStyle(net.minecraft.ChatFormatting.AQUA));

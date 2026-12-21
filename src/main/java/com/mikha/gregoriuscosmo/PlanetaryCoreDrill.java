@@ -97,6 +97,7 @@ public class PlanetaryCoreDrill {
         @Override
         public void addDisplayText(List<Component> textList) {
             super.addDisplayText(textList);
+            MultiblockDiagnostics.appendErrorInfo(this, textList);
             if (isForbiddenDimension()) textList.add(Component.literal("ERROR: Forbidden in Overworld / Nether / End!").withStyle(ChatFormatting.RED));
             else if (isDuplicateOnPlanet()) textList.add(Component.literal("ERROR: Only 1 Planetary Core Drill per planet!").withStyle(ChatFormatting.RED));
             else textList.add(Component.literal("Planet Core Link: LOCKED & READY").withStyle(ChatFormatting.AQUA));
