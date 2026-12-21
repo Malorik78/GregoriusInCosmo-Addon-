@@ -1,1 +1,28 @@
-{"variants":{"":{"model":"gic:block/machine/wireless_cable_tap"}}}
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/wireless_cable_tap",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/wireless_cable_tap",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/wireless_cable_tap",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/wireless_cable_tap",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/wireless_cable_tap"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/wireless_cable_tap",
+                                         "x":  90
+                                     }
+                 }
+}

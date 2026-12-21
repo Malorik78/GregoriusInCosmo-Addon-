@@ -1,1 +1,28 @@
-{"variants":{"":{"model":"gic:block/machine/grid_control_terminal"}}}
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/grid_control_terminal",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/grid_control_terminal",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/grid_control_terminal",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/grid_control_terminal",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/grid_control_terminal"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/grid_control_terminal",
+                                         "x":  90
+                                     }
+                 }
+}

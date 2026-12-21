@@ -1,1 +1,28 @@
-{"variants":{"facing=north":{"model":"gic:block/machine/dimensional_transmitter"},"facing=east":{"model":"gic:block/machine/dimensional_transmitter","y":90},"facing=south":{"model":"gic:block/machine/dimensional_transmitter","y":180},"facing=up":{"model":"gic:block/machine/dimensional_transmitter","x":270},"facing=west":{"model":"gic:block/machine/dimensional_transmitter","y":270},"facing=down":{"model":"gic:block/machine/dimensional_transmitter","x":90},"":{"model":"gic:block/machine/dimensional_transmitter"}}}
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/dimensional_transmitter",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/dimensional_transmitter",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/dimensional_transmitter",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/dimensional_transmitter",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/dimensional_transmitter"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/dimensional_transmitter",
+                                         "x":  90
+                                     }
+                 }
+}

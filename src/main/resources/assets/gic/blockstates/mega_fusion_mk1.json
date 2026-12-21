@@ -1,1 +1,28 @@
-{"variants":{"facing=north":{"model":"gic:block/machine/mega_fusion_mk1"},"facing=east":{"model":"gic:block/machine/mega_fusion_mk1","y":90},"facing=south":{"model":"gic:block/machine/mega_fusion_mk1","y":180},"facing=up":{"model":"gic:block/machine/mega_fusion_mk1","x":270},"facing=west":{"model":"gic:block/machine/mega_fusion_mk1","y":270},"facing=down":{"model":"gic:block/machine/mega_fusion_mk1","x":90},"":{"model":"gic:block/machine/mega_fusion_mk1"}}}
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/mega_fusion_mk1",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/mega_fusion_mk1",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/mega_fusion_mk1",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/mega_fusion_mk1",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/mega_fusion_mk1"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/mega_fusion_mk1",
+                                         "x":  90
+                                     }
+                 }
+}

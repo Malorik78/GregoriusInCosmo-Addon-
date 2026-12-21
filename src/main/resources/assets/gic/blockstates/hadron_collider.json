@@ -1,1 +1,28 @@
-{"variants":{"facing=north":{"model":"gic:block/machine/hadron_collider"},"facing=east":{"model":"gic:block/machine/hadron_collider","y":90},"facing=south":{"model":"gic:block/machine/hadron_collider","y":180},"facing=up":{"model":"gic:block/machine/hadron_collider","x":270},"facing=west":{"model":"gic:block/machine/hadron_collider","y":270},"facing=down":{"model":"gic:block/machine/hadron_collider","x":90},"":{"model":"gic:block/machine/hadron_collider"}}}
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/hadron_collider",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/hadron_collider",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/hadron_collider",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/hadron_collider",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/hadron_collider"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/hadron_collider",
+                                         "x":  90
+                                     }
+                 }
+}

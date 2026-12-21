@@ -1,1 +1,28 @@
-{"variants":{"facing=north":{"model":"gic:block/machine/energy_diffuser_cube"},"facing=east":{"model":"gic:block/machine/energy_diffuser_cube","y":90},"facing=south":{"model":"gic:block/machine/energy_diffuser_cube","y":180},"facing=up":{"model":"gic:block/machine/energy_diffuser_cube","x":270},"facing=west":{"model":"gic:block/machine/energy_diffuser_cube","y":270},"facing=down":{"model":"gic:block/machine/energy_diffuser_cube","x":90},"":{"model":"gic:block/machine/energy_diffuser_cube"}}}
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/energy_diffuser_cube",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/energy_diffuser_cube",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/energy_diffuser_cube",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/energy_diffuser_cube",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/energy_diffuser_cube"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/energy_diffuser_cube",
+                                         "x":  90
+                                     }
+                 }
+}

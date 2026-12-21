@@ -1,1 +1,36 @@
-{"textures":{"bottom":"gtceu:block/casings/voltage/uhv/bottom","top":"gtceu:block/casings/voltage/uhv/top","side":"gtceu:block/casings/voltage/uhv/side"},"parent":"minecraft:block/cube_bottom_top"}
+{
+    "parent":  "minecraft:block/block",
+    "machine":  "gic:quantum_downlink_fluid_hatch",
+    "replaceable_textures":  [
+                                 "bottom",
+                                 "top",
+                                 "side"
+                             ],
+    "variants":  {
+                     "is_painted=false":  {
+                                              "model":  {
+                                                            "textures":  {
+                                                                             "overlay":  "gtceu:block/overlay/machine/overlay_pipe_in_emissive",
+                                                                             "bottom":  "gtceu:block/casings/voltage/uhv/bottom",
+                                                                             "top":  "gtceu:block/casings/voltage/uhv/top",
+                                                                             "side":  "gtceu:block/casings/voltage/uhv/side",
+                                                                             "overlay_emissive":  "gtceu:block/overlay/machine/overlay_fluid_hatch_input"
+                                                                         },
+                                                            "parent":  "gtceu:block/machine/template/part/hatch_machine_emissive"
+                                                        }
+                                          },
+                     "is_painted=true":  {
+                                             "model":  {
+                                                           "textures":  {
+                                                                            "overlay":  "gtceu:block/overlay/machine/overlay_pipe_in_emissive",
+                                                                            "bottom":  "gtceu:block/casings/voltage/uhv/bottom",
+                                                                            "top":  "gtceu:block/casings/voltage/uhv/top",
+                                                                            "side":  "gtceu:block/casings/voltage/uhv/side",
+                                                                            "overlay_emissive":  "gtceu:block/overlay/machine/overlay_fluid_hatch_input"
+                                                                        },
+                                                           "parent":  "gtceu:block/machine/template/part/hatch_machine_emissive_color_ring"
+                                                       }
+                                         }
+                 },
+    "loader":  "gtceu:machine"
+}

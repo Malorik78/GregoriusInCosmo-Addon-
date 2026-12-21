@@ -1,1 +1,28 @@
-{"variants":{"":{"model":"gic:block/machine/me_singularity_bridge"}}}
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/me_singularity_bridge",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/me_singularity_bridge",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/me_singularity_bridge",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/me_singularity_bridge",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/me_singularity_bridge"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/me_singularity_bridge",
+                                         "x":  90
+                                     }
+                 }
+}

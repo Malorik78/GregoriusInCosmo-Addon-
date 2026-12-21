@@ -1,1 +1,28 @@
-{"variants":{"facing=north":{"model":"gic:block/machine/dark_matter_extractor"},"facing=east":{"model":"gic:block/machine/dark_matter_extractor","y":90},"facing=south":{"model":"gic:block/machine/dark_matter_extractor","y":180},"facing=up":{"model":"gic:block/machine/dark_matter_extractor","x":270},"facing=west":{"model":"gic:block/machine/dark_matter_extractor","y":270},"facing=down":{"model":"gic:block/machine/dark_matter_extractor","x":90},"":{"model":"gic:block/machine/dark_matter_extractor"}}}
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/dark_matter_extractor",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/dark_matter_extractor",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/dark_matter_extractor",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/dark_matter_extractor",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/dark_matter_extractor"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/dark_matter_extractor",
+                                         "x":  90
+                                     }
+                 }
+}
