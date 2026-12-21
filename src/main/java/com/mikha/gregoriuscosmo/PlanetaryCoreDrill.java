@@ -195,6 +195,9 @@ public class PlanetaryCoreDrill {
         }
 
         @Override
+        public void serverTick() { super.serverTick(); getMachine().beamActive = isWorking(); }
+
+        @Override
         public void findAndHandleRecipe() {
             if (!(getMachine().getLevel() instanceof ServerLevel)) return;
             this.lastRecipe = null;
@@ -231,6 +234,7 @@ public static class PlanetaryCoreDrillMachine extends WorkableElectricMultiblock
 protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(PlanetaryCoreDrillMachine.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
 public static final Set<PlanetaryCoreDrillMachine> INSTANCES = Collections.newSetFromMap(new ConcurrentHashMap<>());
 @Persisted @DescSynced public boolean shaftBored = false;
+        @DescSynced public boolean beamActive = false;
 @Persisted @DescSynced public int currentBoreY = Integer.MIN_VALUE;
 public PlanetaryCoreDrillMachine(IMachineBlockEntity holder) {
 super(holder);
@@ -319,7 +323,7 @@ var buf = mc.renderBuffers().bufferSource();
 var vcGlow = buf.getBuffer(RenderType.entityTranslucentEmissive(ResourceLocation.parse("minecraft:textures/misc/white.png")));
 for (PlanetaryCoreDrillMachine m : PlanetaryCoreDrillMachine.INSTANCES) {
 if (m.getLevel() == null || !m.getLevel().dimension().equals(mc.level.dimension())) continue;
-if (!m.isFormed() || !m.isActive() || m.isForbiddenDimension()) continue;
+if (!m.isFormed() || !m.beamActive || m.isForbiddenDimension()) continue;
 var pos = m.getPos();
 var back = m.getFrontFacing().getOpposite();
 ps.pushPose();

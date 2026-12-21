@@ -76,7 +76,7 @@ public class SingularityHatches {
 
     public static class QuantumUplinkItemBus extends ItemBusPartMachine {
         private TickableSubscription sub;
-        public QuantumUplinkItemBus(IMachineBlockEntity holder) { super(holder, GTValues.UHV, IO.OUT); }
+        public QuantumUplinkItemBus(IMachineBlockEntity holder) { super(holder, GTValues.UHV, IO.OUT); this.getInventory().addChangedListener(() -> { if (!isRemote()) syncToVault(); }); }
         @Override protected int getInventorySize() { return 32; }
         @Override public void onLoad() {
             super.onLoad();
@@ -87,7 +87,7 @@ public class SingularityHatches {
             if (sub != null) { sub.unsubscribe(); sub = null; }
         }
         private void syncToVault() {
-            if (getOffsetTimer() % 10 != 0 || !(getLevel() instanceof ServerLevel sl)) return;
+            if (!(getLevel() instanceof ServerLevel sl)) return;
             var data = SingularityStorageData.get(sl);
             UUID owner = resolveOwner(holder);
             var inv = getInventory().storage;
@@ -113,7 +113,7 @@ public class SingularityHatches {
             if (sub != null) { sub.unsubscribe(); sub = null; }
         }
         private void syncToVault() {
-            if (getOffsetTimer() % 10 != 0 || !(getLevel() instanceof ServerLevel sl)) return;
+            if (!(getLevel() instanceof ServerLevel sl)) return;
             var data = SingularityStorageData.get(sl);
             UUID owner = resolveOwner(holder);
             for (int i = 0; i < tank.getTanks(); i++) {
@@ -145,7 +145,7 @@ public class SingularityHatches {
         }
 
         private void pullFromVault() {
-            if (getOffsetTimer() % 10 != 0 || !(getLevel() instanceof ServerLevel sl)) return;
+            if (!(getLevel() instanceof ServerLevel sl)) return;
             var data = SingularityStorageData.get(sl);
             UUID owner = resolveOwner(holder);
             var inv = getInventory().storage;
@@ -195,7 +195,7 @@ public class SingularityHatches {
         }
 
         private void pullFromVault() {
-if (getOffsetTimer() % 10 != 0 || !(getLevel() instanceof ServerLevel sl)) return;
+if (!(getLevel() instanceof ServerLevel sl)) return;
 var data = SingularityStorageData.get(sl);
 UUID owner = resolveOwner(holder);
 for (int i = 0; i < 32; i++) {

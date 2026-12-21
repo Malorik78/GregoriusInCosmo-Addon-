@@ -10,7 +10,8 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public class GregoriusCosmoMod {
     public GregoriusCosmoMod(IEventBus bus) {
 GregoriusCosmoAddon.REGISTRATE.registerEventListeners(bus);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent ev) -> PlanetaryCoreDrill.registerEmiRecipes(ev.getServer().getRecipeManager()));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PlanetaryCoreDrill::onRenderLevelStage);
+            NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent ev) -> PlanetaryCoreDrill.registerEmiRecipes(ev.getServer().getRecipeManager()));
         bus.addListener(MESingularityBridge::registerCapabilities);
 bus.addListener(EventPriority.HIGHEST, RegisterEvent.class, e -> {
 if (e.getRegistryKey().equals(com.gregtechceu.gtceu.api.registry.GTRegistries.MATERIAL_REGISTRY)) AstroMaterials.register();
@@ -18,9 +19,12 @@ if (e.getRegistryKey().equals(com.gregtechceu.gtceu.api.registry.GTRegistries.MA
 });
 if (FMLEnvironment.dist == Dist.CLIENT) {
 bus.addListener(AstroMultiblocksBuilder::registerRenderers);
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(AstroMultiblocksBuilder::onRenderLevelStage);
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(WirelessGridMultiblocks::onRenderLevelStage);
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(AstroSoundsHandler::onClientTick);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PlanetaryCoreDrill::onRenderLevelStage);
+            NeoForge.EVENT_BUS.addListener(AstroMultiblocksBuilder::onRenderLevelStage);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PlanetaryCoreDrill::onRenderLevelStage);
+            NeoForge.EVENT_BUS.addListener(WirelessGridMultiblocks::onRenderLevelStage);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PlanetaryCoreDrill::onRenderLevelStage);
+            NeoForge.EVENT_BUS.addListener(AstroSoundsHandler::onClientTick);
 }
 }
 }
