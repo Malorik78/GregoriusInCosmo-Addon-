@@ -7,7 +7,7 @@ import com.gregtechceu.gtceu.data.material.GTMaterials;
 import net.minecraft.data.recipes.RecipeOutput;
 
 public class AstroRecipes {
-    public static void init(RecipeOutput provider) {
+    public static void init(RecipeOutput provider) { if (AstroMultiblocksBuilder.ORBITAL_SIPHON_RECIPES == null) return;
         AstroMultiblocksBuilder.ORBITAL_SIPHON_RECIPES.recipeBuilder("siphon_interstellar_mix")
                 .outputItems(TagPrefix.dust, AstroMaterials.COSMIC_DUST, 16)
                 .outputFluids(AstroMaterials.INTERSTELLAR_HYDROGEN.getFluid(16000), AstroMaterials.RIFT_ETHER.getFluid(2000))
