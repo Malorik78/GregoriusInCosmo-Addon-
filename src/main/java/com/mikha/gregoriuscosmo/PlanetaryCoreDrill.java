@@ -120,7 +120,7 @@ public class PlanetaryCoreDrill {
                 .hasBER(true).register();
     }
 
-    public static void registerEmiRecipes(net.minecraft.world.item.crafting.RecipeManager rm) {
+    public static void registerEmiRecipes(net.minecraft.world.item.crafting.RecipeManager rm) { if (PLANETARY_CORE_DRILLING == null) return;
         var list = new ArrayList<net.minecraft.world.item.crafting.RecipeHolder<?>>(rm.getRecipes());
         boolean changed = false;
         for (var py : PLANET_YIELDS.values()) {
