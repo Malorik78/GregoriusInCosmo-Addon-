@@ -9,9 +9,9 @@ import com.gregtechceu.gtceu.api.machine.TickableSubscription;
 import com.gregtechceu.gtceu.api.machine.TieredEnergyMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IUIMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredIOPartMachine;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
-import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachine;
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
 import com.lowdragmc.lowdraglib.gui.widget.ButtonWidget;
@@ -25,7 +25,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.ChunkPos;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -94,16 +93,19 @@ public class WirelessGridParts {
         return (m != null && m.getOwnerUUID() != null) ? m.getOwnerUUID() : DEFAULT_OWNER;
     }
 
-    public static class WirelessDynamoHatch extends EnergyHatchPartMachine {
+    public static class WirelessDynamoHatch extends TieredIOPartMachine {
+        public final NotifiableEnergyContainer energyContainer;
         private TickableSubscription sub;
 
         public WirelessDynamoHatch(IMachineBlockEntity holder) {
-            super(holder, GTValues.OpV, IO.OUT, 64);
+            super(holder, GTValues.OpV, IO.OUT);
+            long cap = GTValues.V[GTValues.OpV] * 64L;
+            this.energyContainer = NotifiableEnergyContainer.emitterContainer(this, cap * 16L, GTValues.V[GTValues.OpV], 64L);
             this.energyContainer.setSideOutputCondition(s -> false);
         }
 
         @Override public void onLoad() { super.onLoad(); if (!isRemote()) sub = subscribeServerTick(sub, this::pushToCloud); }
-        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
+        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
 
         private void pushToCloud() {
             if (!(getLevel() instanceof ServerLevel sl)) return;
@@ -117,16 +119,19 @@ public class WirelessGridParts {
         }
     }
 
-    public static class WirelessEnergyHatch extends EnergyHatchPartMachine implements IUIMachine {
-        protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(WirelessEnergyHatch.class, EnergyHatchPartMachine.MANAGED_FIELD_HOLDER);
+    public static class WirelessEnergyHatch extends TieredIOPartMachine implements IUIMachine {
+        private net.minecraft.world.level.ChunkPos forcedChunk = null;
+        protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(WirelessEnergyHatch.class, TieredIOPartMachine.MANAGED_FIELD_HOLDER);
+        public final NotifiableEnergyContainer energyContainer;
         @Persisted public int selectedTier = GTValues.UHV;
         @Persisted public int selectedAmps = 16;
         @Persisted public String sourceNodeId = "";
         private TickableSubscription sub;
-        private ChunkPos forcedChunk = null;
 
         public WirelessEnergyHatch(IMachineBlockEntity holder) {
-            super(holder, GTValues.OpV, IO.IN, 64);
+            super(holder, GTValues.OpV, IO.IN);
+            long v = GTValues.V[selectedTier];
+            this.energyContainer = NotifiableEnergyContainer.receiverContainer(this, v * selectedAmps * 16L, v, selectedAmps);
             this.energyContainer.setSideInputCondition(s -> false);
         }
 
@@ -143,27 +148,12 @@ public class WirelessGridParts {
         }
 
         @Override public ManagedFieldHolder getFieldHolder() { return MANAGED_FIELD_HOLDER; }
-
-        @Override
-        public void onLoad() {
+        @Override public void onLoad() {
             super.onLoad();
             applyConfigToContainer();
-            if (!isRemote() && getLevel() instanceof ServerLevel sl) {
-                forcedChunk = new ChunkPos(getPos());
-                sl.setChunkForced(forcedChunk.x, forcedChunk.z, true);
-                sub = subscribeServerTick(sub, this::pullFromCloud);
-            }
+            if (!isRemote() && getLevel() instanceof ServerLevel sl) { forcedChunk = new net.minecraft.world.level.ChunkPos(getPos()); sl.setChunkForced(forcedChunk.x, forcedChunk.z, true); sub = subscribeServerTick(sub, this::pullFromCloud); }
         }
-
-        @Override
-        public void onUnload() {
-            super.onUnload();
-            if (sub != null) { sub.unsubscribe(); sub = null; }
-            if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) {
-                sl.setChunkForced(forcedChunk.x, forcedChunk.z, false);
-                forcedChunk = null;
-            }
-        }
+        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
 
         private void pullFromCloud() {
             if (!(getLevel() instanceof ServerLevel sl)) return;
@@ -187,8 +177,8 @@ public class WirelessGridParts {
             root.addWidget(new LabelWidget(10, 8, "Wireless Energy Hatch Config"));
             var panel = new WidgetGroup(8, 24, 204, 66);
             panel.setBackground(GuiTextures.DISPLAY);
-            panel.addWidget(new ComponentPanelWidget(6, 6, list -> {
-                list.add(Component.literal("Voltage: " + GTValues.VN[selectedTier] + " (" + formatUnits(GTValues.V[selectedTier]) + "EU/t)").withStyle(ChatFormatting.AQUA));
+panel.addWidget(new ComponentPanelWidget(6, 6, list -> {
+list.add(Component.literal("Voltage: " + GTValues.VN[selectedTier] + " (" + formatUnits(GTValues.V[selectedTier]) + "EU/t)").withStyle(ChatFormatting.AQUA));
 list.add(Component.literal("Amperage: " + selectedAmps + " A (" + formatUnits(GTValues.V[selectedTier] * selectedAmps) + "EU/t)").withStyle(ChatFormatting.GREEN));
 list.add(Component.literal("Source: " + (sourceNodeId.isEmpty() ? "Direct Monument (64A)" : sourceNodeId)).withStyle(ChatFormatting.YELLOW));
 }));
@@ -236,7 +226,7 @@ return c;
 @Override public boolean isEnergyEmitter() { return !inputMode; }
 @Override public ManagedFieldHolder getFieldHolder() { return MANAGED_FIELD_HOLDER; }
 @Override public void onLoad() { super.onLoad(); if (!isRemote()) sub = subscribeServerTick(sub, this::syncCables); }
-@Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
+@Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
 private void syncCables() {
 if (!(getLevel() instanceof ServerLevel sl)) return;
 long vTier = GTValues.V[selectedTier];
