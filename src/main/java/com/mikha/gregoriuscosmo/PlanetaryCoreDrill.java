@@ -270,7 +270,7 @@ sl.setBlock(bp, Blocks.AIR.defaultBlockState(), 3);
 if (hitBedrock) break;
 }
 currentBoreY = targetY - 1;
-if (hitBedrock || currentBoreY <= minY) {
+if (hitBedrock || currentBoreY <= minY + 5) {
 shaftBored = true;
 }
 }
@@ -319,7 +319,7 @@ var buf = mc.renderBuffers().bufferSource();
 var vcGlow = buf.getBuffer(RenderType.entityTranslucentEmissive(ResourceLocation.parse("minecraft:textures/misc/white.png")));
 for (PlanetaryCoreDrillMachine m : PlanetaryCoreDrillMachine.INSTANCES) {
 if (m.getLevel() == null || !m.getLevel().dimension().equals(mc.level.dimension())) continue;
-if (!m.isFormed() || !m.getRecipeLogic().isWorking() || m.isForbiddenDimension()) continue;
+if (!m.isFormed() || !m.isActive() || m.isForbiddenDimension()) continue;
 var pos = m.getPos();
 var back = m.getFrontFacing().getOpposite();
 ps.pushPose();
