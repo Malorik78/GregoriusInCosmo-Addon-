@@ -1,0 +1,12 @@
+{
+    "textures":  {
+                     "south":  "gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
+                     "north":  "gtceu:block/overlay/machine/overlay_screen",
+                     "west":  "gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
+                     "particle":  "gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
+                     "up":  "gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
+                     "east":  "gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
+                     "down":  "gtceu:block/casings/solid/machine_casing_clean_stainless_steel"
+                 },
+    "parent":  "minecraft:block/cube"
+}

@@ -1,0 +1,10 @@
+{
+    "variants":  {
+                     "active=false":  {
+                                          "model":  "gic:block/coil_aether_quark"
+                                      },
+                     "active=true":  {
+                                         "model":  "gic:block/coil_aether_quark_active"
+                                     }
+                 }
+}

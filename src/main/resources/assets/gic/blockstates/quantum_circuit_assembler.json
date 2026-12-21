@@ -1,0 +1,28 @@
+{
+    "variants":  {
+                     "facing=west":  {
+                                         "model":  "gic:block/machine/quantum_circuit_assembler",
+                                         "y":  270
+                                     },
+                     "facing=east":  {
+                                         "model":  "gic:block/machine/quantum_circuit_assembler",
+                                         "y":  90
+                                     },
+                     "facing=south":  {
+                                          "model":  "gic:block/machine/quantum_circuit_assembler",
+                                          "y":  180
+                                      },
+                     "facing=up":  {
+                                       "model":  "gic:block/machine/quantum_circuit_assembler",
+                                       "gtceu:z":  180,
+                                       "x":  270
+                                   },
+                     "facing=north":  {
+                                          "model":  "gic:block/machine/quantum_circuit_assembler"
+                                      },
+                     "facing=down":  {
+                                         "model":  "gic:block/machine/quantum_circuit_assembler",
+                                         "x":  90
+                                     }
+                 }
+}

@@ -43,6 +43,10 @@ public class GregoriusCosmoAddon implements IGTAddon {
         WirelessGridParts.registerAll(REGISTRATE);
         AstroFusionMultiblocks.registerAll(REGISTRATE);
         PlanetaryCoreDrill.registerAll(REGISTRATE);
+        EndgameAssemblers.registerAll(REGISTRATE);
+        IndustrialInfoPanels.registerAll(REGISTRATE);
+        AstroCoilsAndCasings.registerAll(REGISTRATE);
+        AstroComponentsAndCircuits.registerAll(REGISTRATE);
     }
 
     @Override
@@ -52,7 +56,6 @@ public class GregoriusCosmoAddon implements IGTAddon {
 
     @Override
     public void gtInitComplete() {}
-    @Override public void registerMachines() { initMachines(); }
     @Override public void addRecipes(net.minecraft.data.recipes.RecipeOutput provider) { AstroRecipes.init(provider); }
     
 }

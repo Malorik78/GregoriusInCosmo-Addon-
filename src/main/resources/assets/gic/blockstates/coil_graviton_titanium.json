@@ -1,0 +1,10 @@
+{
+    "variants":  {
+                     "active=false":  {
+                                          "model":  "gic:block/coil_graviton_titanium"
+                                      },
+                     "active=true":  {
+                                         "model":  "gic:block/coil_graviton_titanium_active"
+                                     }
+                 }
+}

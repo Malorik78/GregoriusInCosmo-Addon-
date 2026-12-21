@@ -108,15 +108,15 @@ public class PlanetaryCoreDrill {
                 .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
                 .pattern(def -> AstroMultiblocksBuilder.loadPattern("/assets/gic/planetary_core_drill_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
-                        .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()))
-                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get())
+                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get()))
+                        .where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get())
                                 .or(Predicates.abilities(PartAbility.IMPORT_ITEMS, PartAbility.EXPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS, PartAbility.MAINTENANCE, PartAbility.PARALLEL_HATCH))
-                                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
+                                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)).or(Predicates.blocks(IndustrialInfoPanels.TELEMETRY_SENSOR_HATCH.get())))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
                         .where('-', Predicates.any()).build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_clean_stainless_steel"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
     }
 
@@ -128,7 +128,7 @@ public class PlanetaryCoreDrill {
             if (rm.byKey(rid).isPresent()) continue;
             var b = PLANETARY_CORE_DRILLING.recipeBuilder(rid)
                     .duration(200)
-                    .EUt(GTValues.VA[GTValues.UHV]);
+                    .EUt(GTValues.VA[GTValues.HV]);
             for (var it : py.items()) b.outputItems(it.copy());
             for (var fl : py.fluids()) b.outputFluids(fl.copy());
             b.save(new net.minecraft.data.recipes.RecipeOutput() {
@@ -164,7 +164,7 @@ public class PlanetaryCoreDrill {
             if (!m.shaftBored) {
                 GTRecipe boreStep = GTRecipeBuilder.ofRaw()
                         .duration(40)
-                        .EUt(GTValues.VA[GTValues.UHV])
+                        .EUt(GTValues.VA[GTValues.HV])
                         .build();
                 ModifierFunction ocBore = GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(OverclockingLogic.PERFECT_OVERCLOCK).getModifier(m, boreStep); if (ocBore != null) boreStep = ocBore.apply(boreStep);
                 if (RecipeHelper.matchContents(m, boreStep).isSuccess()) return boreStep;
@@ -174,7 +174,7 @@ public class PlanetaryCoreDrill {
             PlanetYield py = getYieldForDimension(sl.dimension().location().getPath());
             var rb = GTRecipeBuilder.ofRaw()
                     .duration(200)
-                    .EUt(GTValues.VA[GTValues.UHV]);
+                    .EUt(GTValues.VA[GTValues.HV]);
             for (var it : py.items()) rb.outputItems(it.copy());
             for (var fl : py.fluids()) rb.outputFluids(fl.copy());
 

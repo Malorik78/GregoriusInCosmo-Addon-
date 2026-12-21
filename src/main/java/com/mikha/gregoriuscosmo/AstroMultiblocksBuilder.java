@@ -49,7 +49,7 @@ public class AstroMultiblocksBuilder {
 
     public static void registerAll(GTRegistrate reg) {
         QUASAR_GENERATOR_RECIPES = GTRecipeTypes.register("quasar_containment_generator", GTRecipeTypes.GENERATOR).setMaxIOSize(2, 2, 2, 2);
-        STELLAR_SPLITTER_RECIPES = GTRecipeTypes.register("stellar_splitter", GTRecipeTypes.MULTIBLOCK).setMaxIOSize(4, 6, 4, 4);
+        STELLAR_SPLITTER_RECIPES = GTRecipeTypes.register("stellar_splitter", GTRecipeTypes.MULTIBLOCK).setMaxIOSize(6, 12, 6, 8);
         NEBULA_CONDENSER_RECIPES = GTRecipeTypes.register("nebula_condenser", GTRecipeTypes.MULTIBLOCK).setMaxIOSize(2, 4, 2, 4);
         DARK_MATTER_EXTRACTOR_RECIPES = GTRecipeTypes.register("dark_matter_extractor", GTRecipeTypes.MULTIBLOCK).setMaxIOSize(4, 4, 4, 4);
         HADRON_COLLIDER_RECIPES = GTRecipeTypes.register("hadron_collider", GTRecipeTypes.MULTIBLOCK).setMaxIOSize(4, 6, 4, 4);
@@ -63,7 +63,7 @@ public class AstroMultiblocksBuilder {
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/quasar_ring_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
-                        .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get())).where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)).where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.SUBSTATION_OUTPUT_ENERGY).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.OUTPUT_LASER).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2))).where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
+                        .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get())).where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)).where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.SUBSTATION_OUTPUT_ENERGY).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.OUTPUT_LASER).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)).or(Predicates.blocks(IndustrialInfoPanels.TELEMETRY_SENSOR_HATCH.get()))).where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GTBlocks.FUSION_COIL.get()))
                         .where('-', Predicates.any()).build())
@@ -78,7 +78,7 @@ public class AstroMultiblocksBuilder {
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/stellar_splitter_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
-                        .where('C', Predicates.blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get())).where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)).where('H', Predicates.blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2))).where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
+                        .where('C', Predicates.blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get())).where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)).where('H', Predicates.blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)).or(Predicates.blocks(IndustrialInfoPanels.TELEMETRY_SENSOR_HATCH.get()))).where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
                         .where('E', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('-', Predicates.any()).build())
@@ -95,7 +95,7 @@ public class AstroMultiblocksBuilder {
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
                         .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()))
                         .where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
+                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)).or(Predicates.blocks(IndustrialInfoPanels.TELEMETRY_SENSOR_HATCH.get())))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GTBlocks.FUSION_COIL.get()))
@@ -113,7 +113,7 @@ public class AstroMultiblocksBuilder {
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
                         .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()))
                         .where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
+                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)).or(Predicates.blocks(IndustrialInfoPanels.TELEMETRY_SENSOR_HATCH.get())))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GTBlocks.FUSION_COIL.get()))
@@ -131,7 +131,7 @@ public class AstroMultiblocksBuilder {
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
                         .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()))
                         .where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
+                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)).or(Predicates.blocks(IndustrialInfoPanels.TELEMETRY_SENSOR_HATCH.get())))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
@@ -149,7 +149,7 @@ public class AstroMultiblocksBuilder {
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
                         .where('C', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()))
                         .where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
+                        .where('H', Predicates.blocks(GCYMBlocks.CASING_ATOMIC.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)).or(Predicates.blocks(IndustrialInfoPanels.TELEMETRY_SENSOR_HATCH.get())))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))

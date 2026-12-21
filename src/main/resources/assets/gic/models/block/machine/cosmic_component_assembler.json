@@ -1,0 +1,90 @@
+{
+    "parent":  "minecraft:block/block",
+    "machine":  "gic:cosmic_component_assembler",
+    "texture_overrides":  {
+                              "all":  "gtceu:block/casings/gcym/atomic_casing"
+                          },
+    "variants":  {
+                     "is_formed=false,recipe_logic_status=idle":  {
+                                                                      "model":  {
+                                                                                    "textures":  {
+                                                                                                     "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive",
+                                                                                                     "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                     "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front"
+                                                                                                 },
+                                                                                    "parent":  "gtceu:block/machine/template/cube_all/sided"
+                                                                                }
+                                                                  },
+                     "is_formed=false,recipe_logic_status=suspend":  {
+                                                                         "model":  {
+                                                                                       "textures":  {
+                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused_emissive",
+                                                                                                        "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused"
+                                                                                                    },
+                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"
+                                                                                   }
+                                                                     },
+                     "is_formed=true,recipe_logic_status=idle":  {
+                                                                     "model":  {
+                                                                                   "textures":  {
+                                                                                                    "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive",
+                                                                                                    "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                    "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front"
+                                                                                                },
+                                                                                   "parent":  "gtceu:block/machine/template/cube_all/sided"
+                                                                               }
+                                                                 },
+                     "is_formed=true,recipe_logic_status=suspend":  {
+                                                                        "model":  {
+                                                                                      "textures":  {
+                                                                                                       "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused_emissive",
+                                                                                                       "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                       "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused"
+                                                                                                   },
+                                                                                      "parent":  "gtceu:block/machine/template/cube_all/sided"
+                                                                                  }
+                                                                    },
+                     "is_formed=true,recipe_logic_status=waiting":  {
+                                                                        "model":  {
+                                                                                      "textures":  {
+                                                                                                       "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
+                                                                                                       "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                       "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
+                                                                                                   },
+                                                                                      "parent":  "gtceu:block/machine/template/cube_all/sided"
+                                                                                  }
+                                                                    },
+                     "is_formed=false,recipe_logic_status=working":  {
+                                                                         "model":  {
+                                                                                       "textures":  {
+                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
+                                                                                                        "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
+                                                                                                    },
+                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"
+                                                                                   }
+                                                                     },
+                     "is_formed=false,recipe_logic_status=waiting":  {
+                                                                         "model":  {
+                                                                                       "textures":  {
+                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
+                                                                                                        "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
+                                                                                                    },
+                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"
+                                                                                   }
+                                                                     },
+                     "is_formed=true,recipe_logic_status=working":  {
+                                                                        "model":  {
+                                                                                      "textures":  {
+                                                                                                       "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
+                                                                                                       "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                       "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
+                                                                                                   },
+                                                                                      "parent":  "gtceu:block/machine/template/cube_all/sided"
+                                                                                  }
+                                                                    }
+                 },
+    "loader":  "gtceu:machine"
+}

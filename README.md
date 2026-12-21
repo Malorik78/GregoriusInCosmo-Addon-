@@ -1,19 +1,15 @@
-# Gregorius in Cosmo Addon (`gic`)
+# Gregorius in Cosmo (`gic`)
 
-> **⚠️ EARLY DEVELOPMENT / WORK IN PROGRESS:** This mod is currently in active early development. Survival controller recipes, cross-mod progression links, and final balance are not yet wired up — it is **not playable** as a complete survival experience yet.
+**Gregorius in Cosmo** is a custom space-industrial & endgame progression addon for **GregTech CEu Modern (`1.21.1` / NeoForge)** built specifically for the *Gregorius in Cosmo* modpack (`Unbound` space integration).
 
-High-end space & cosmic multiblock addon for **GTCEu Modern (1.21.1)** and **Unbound**.
-
-## Features (`v1.0.8`)
-- **7 Monumental Multiblocks** with custom 3D OpenGL/PoseStack renders and spatial 3D audio:
-  1. **Quasar Containment Generator** (`45x48x45`) — Black hole core with relativistic accretion disk, gravitational lensing and polar jets.
-  2. **Stellar Synthesizer & Laser Splitter** (`45x48x45`) — 6 laser drill towers synthesizing and splitting celestial bodies into massive ore & exotic yields.
-  3. **Nebula & Stardust Condenser** (`45x48x45`) — 8-petal funnel compressing spiral galaxy arms into protostellar dust and stellar plasma.
-  4. **Dark Matter & Antimatter Extractor** (`45x48x45`) — 4-pylon spire stabilizing a spatial rift and antimatter core.
-  5. **Large Hadron Collider** (`45x16x45`) — Particle accelerator ring with counter-rotating beams and 4 collision detector halls.
-  6. **Orbital Gas & Plasma Siphon** (`46x25x22`) — Orbital laser harvester with a rotating cooling turbine and destructive plasma beam.
-  7. **Singularity Storage** (`15x17x15`) — Single-chunk 6-claw containment vault with infinite `BigInteger` storage for stackable items & fluids.
-- **Wireless Logistics & AE2 Integration**:
-  - 32-slot **Quantum Uplink Output Bus / Hatch** & 32-slot **Quantum Downlink Input Bus / Hatch** with phantom filters.
-  - **ME Singularity Storage Bridge** for direct Applied Energistics 2 terminal & autocrafting integration.
-- **19 Custom Cosmic Materials, Plasmas & Fuels** with mega-scale late-game recipes (`ZPM` to `UHV+`).
+## Key Features (`v1.0.9`)
+- **13 Custom Multiblock Structures**:
+  - *Early & Mid Space (`HV` – `LuV`)*: **Orbital Gas & Plasma Siphon**, **Planetary Core Drill**, **Nebula & Stardust Condenser**, **Space Elevator**, and **Singularity Storage** (with AE2 ME Bridge).
+  - *Deep Space & Star Engineering (`ZPM` – `UHV`)*: **Stellar Incubator & Laser Splitter** (*Eye of Harmony*-style star ignition & mass element synthesis), **Large Hadron Collider**, and **Fusion Reactor MK-IV**.
+  - *Endgame Singularity (`UEV` – `OpV`)*: **Cosmic Component Mega-Assembler**, **Quantum Circuit Mega-Assembler**, **Dark Matter & Antimatter Extractor**, **Quantum Energy Monument** (lossless cross-dimensional wireless power), **Fusion Reactors MK-V – MK-VIII**, and **Quasar Containment Generator**.
+- **Complete `HV` -> `OpV` Material & Energy Ladder**:
+  - 14 custom alloys, high-efficiency turbine superalloys, and zero-loss superconductors up to `OpV` (`64A`).
+  - 4 heating coil tiers (`12,600 K` to `18,000 K`) and 8 themed multiblock casings.
+  - 20 quantum & cosmic circuit tiers (`UEV` -> `OpV`) and 5 plasma turbine fuel tiers.
+- **Unbound Dimension Integration**:
+  - Planet-specific core drilling (`moon`, `mars`, `venus`, `mercury`, `ceres`, `io`, `europa`, `titan`, `pluto`, `depths`, `wanderer`) and orbital/atmospheric siphoning (`aboard`, `solar_system`, `jupiter`, `saturn`, `uranus`, `neptune`, `low_sun`, `interrift`).

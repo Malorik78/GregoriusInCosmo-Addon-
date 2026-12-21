@@ -1,0 +1,10 @@
+{
+    "variants":  {
+                     "active=false":  {
+                                          "model":  "gic:block/coil_stellar_superalloy"
+                                      },
+                     "active=true":  {
+                                         "model":  "gic:block/coil_stellar_superalloy_active"
+                                     }
+                 }
+}
