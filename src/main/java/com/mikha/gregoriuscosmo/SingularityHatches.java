@@ -76,7 +76,7 @@ public class SingularityHatches {
 
     public static class QuantumUplinkItemBus extends ItemBusPartMachine {
         private TickableSubscription sub;
-        public QuantumUplinkItemBus(IMachineBlockEntity holder) { super(holder, GTValues.UHV, IO.OUT); this.getInventory().addChangedListener(() -> { if (!isRemote()) flushToStorage(); }); }
+        public QuantumUplinkItemBus(IMachineBlockEntity holder) { super(holder, GTValues.UHV, IO.OUT); }
         @Override protected int getInventorySize() { return 32; }
         @Override public void onLoad() {
             super.onLoad();
