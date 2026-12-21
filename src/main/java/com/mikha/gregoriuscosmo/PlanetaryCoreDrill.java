@@ -111,7 +111,7 @@ public class PlanetaryCoreDrill {
                         .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get()))
                         .where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get())
                                 .or(Predicates.abilities(PartAbility.IMPORT_ITEMS, PartAbility.EXPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS, PartAbility.MAINTENANCE, PartAbility.PARALLEL_HATCH))
-                                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)).or(Predicates.blocks(IndustrialInfoPanels.TELEMETRY_SENSOR_HATCH.get())))
+                                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))

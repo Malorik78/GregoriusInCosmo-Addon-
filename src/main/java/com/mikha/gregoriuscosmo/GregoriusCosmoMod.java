@@ -16,9 +16,7 @@ public class GregoriusCosmoMod {
     public GregoriusCosmoMod(IEventBus bus) {
         GregoriusCosmoAddon.REGISTRATE.registerEventListeners(bus);
         bus.addListener(MESingularityBridge::registerCapabilities);
-        bus.addListener(IndustrialInfoPanels::registerMenu);
         bus.addListener((RegisterPayloadHandlersEvent ev) -> {
-            ev.registrar("gic").playToServer(IndustrialInfoPanels.PanelConfigPayload.TYPE, IndustrialInfoPanels.PanelConfigPayload.STREAM_CODEC, IndustrialInfoPanels.PanelConfigPayload::handleServer);
         });
 
         bus.addListener(EventPriority.HIGHEST, RegisterEvent.class, e -> {
