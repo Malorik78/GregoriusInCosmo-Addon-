@@ -105,7 +105,7 @@ public class WirelessGridParts {
         }
 
         @Override public void onLoad() { super.onLoad(); if (!isRemote()) sub = subscribeServerTick(sub, this::pushToCloud); }
-        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
+        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
 
         private void pushToCloud() {
             if (!(getLevel() instanceof ServerLevel sl)) return;
@@ -120,6 +120,7 @@ public class WirelessGridParts {
     }
 
     public static class WirelessEnergyHatch extends TieredIOPartMachine implements IUIMachine {
+        private net.minecraft.world.level.ChunkPos forcedChunk = null;
         protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(WirelessEnergyHatch.class, TieredIOPartMachine.MANAGED_FIELD_HOLDER);
         public final NotifiableEnergyContainer energyContainer;
         @Persisted public int selectedTier = GTValues.UHV;
@@ -150,9 +151,13 @@ public class WirelessGridParts {
         @Override public void onLoad() {
             super.onLoad();
             applyConfigToContainer();
-            if (!isRemote()) sub = subscribeServerTick(sub, this::pullFromCloud);
+            if (!isRemote() && getLevel() instanceof ServerLevel sl) {
+                forcedChunk = new net.minecraft.world.level.ChunkPos(getPos());
+                sl.setChunkForced(forcedChunk.x, forcedChunk.z, true);
+                sub = subscribeServerTick(sub, this::pullFromCloud);
+            }
         }
-        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
+        @Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
 
         private void pullFromCloud() {
             if (!(getLevel() instanceof ServerLevel sl)) return;
@@ -225,7 +230,7 @@ return c;
 @Override public boolean isEnergyEmitter() { return !inputMode; }
 @Override public ManagedFieldHolder getFieldHolder() { return MANAGED_FIELD_HOLDER; }
 @Override public void onLoad() { super.onLoad(); if (!isRemote()) sub = subscribeServerTick(sub, this::syncCables); }
-@Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } }
+@Override public void onUnload() { super.onUnload(); if (sub != null) { sub.unsubscribe(); sub = null; } if (!isRemote() && forcedChunk != null && getLevel() instanceof ServerLevel sl) { sl.setChunkForced(forcedChunk.x, forcedChunk.z, false); forcedChunk = null; } }
 private void syncCables() {
 if (!(getLevel() instanceof ServerLevel sl)) return;
 long vTier = GTValues.V[selectedTier];
