@@ -9,9 +9,9 @@ import com.gregtechceu.gtceu.api.machine.TickableSubscription;
 import com.gregtechceu.gtceu.api.machine.TieredEnergyMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IUIMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredIOPartMachine;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachine;
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
 import com.lowdragmc.lowdraglib.gui.widget.ButtonWidget;
@@ -94,14 +94,11 @@ public class WirelessGridParts {
         return (m != null && m.getOwnerUUID() != null) ? m.getOwnerUUID() : DEFAULT_OWNER;
     }
 
-    public static class WirelessDynamoHatch extends TieredIOPartMachine {
-        public final NotifiableEnergyContainer energyContainer;
+    public static class WirelessDynamoHatch extends EnergyHatchPartMachine {
         private TickableSubscription sub;
 
         public WirelessDynamoHatch(IMachineBlockEntity holder) {
-            super(holder, GTValues.OpV, IO.OUT);
-            long cap = GTValues.V[GTValues.OpV] * 64L;
-            this.energyContainer = NotifiableEnergyContainer.emitterContainer(this, cap * 16L, GTValues.V[GTValues.OpV], 64L);
+            super(holder, GTValues.OpV, IO.OUT, 64);
             this.energyContainer.setSideOutputCondition(s -> false);
         }
 
@@ -120,9 +117,8 @@ public class WirelessGridParts {
         }
     }
 
-    public static class WirelessEnergyHatch extends TieredIOPartMachine implements IUIMachine {
-        protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(WirelessEnergyHatch.class, TieredIOPartMachine.MANAGED_FIELD_HOLDER);
-        public final NotifiableEnergyContainer energyContainer;
+    public static class WirelessEnergyHatch extends EnergyHatchPartMachine implements IUIMachine {
+        protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(WirelessEnergyHatch.class, EnergyHatchPartMachine.MANAGED_FIELD_HOLDER);
         @Persisted public int selectedTier = GTValues.UHV;
         @Persisted public int selectedAmps = 16;
         @Persisted public String sourceNodeId = "";
@@ -130,9 +126,7 @@ public class WirelessGridParts {
         private ChunkPos forcedChunk = null;
 
         public WirelessEnergyHatch(IMachineBlockEntity holder) {
-            super(holder, GTValues.OpV, IO.IN);
-            long v = GTValues.V[selectedTier];
-            this.energyContainer = NotifiableEnergyContainer.receiverContainer(this, v * selectedAmps * 16L, v, selectedAmps);
+            super(holder, GTValues.OpV, IO.IN, 64);
             this.energyContainer.setSideInputCondition(s -> false);
         }
 
