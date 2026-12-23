@@ -2,14 +2,14 @@
     "parent":  "minecraft:block/block",
     "machine":  "gic:mega_fusion_mk1",
     "texture_overrides":  {
-                              "all":  "gtceu:block/casings/gcym/atomic_casing"
+                              "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium"
                           },
     "variants":  {
                      "is_formed=false,recipe_logic_status=idle":  {
                                                                       "model":  {
                                                                                     "textures":  {
                                                                                                      "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive",
-                                                                                                     "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                     "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium",
                                                                                                      "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front"
                                                                                                  },
                                                                                     "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -19,7 +19,7 @@
                                                                          "model":  {
                                                                                        "textures":  {
                                                                                                         "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused_emissive",
-                                                                                                        "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium",
                                                                                                         "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused"
                                                                                                     },
                                                                                        "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -29,7 +29,7 @@
                                                                      "model":  {
                                                                                    "textures":  {
                                                                                                     "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive",
-                                                                                                    "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                    "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium",
                                                                                                     "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front"
                                                                                                 },
                                                                                    "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -39,7 +39,7 @@
                                                                         "model":  {
                                                                                       "textures":  {
                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused_emissive",
-                                                                                                       "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium",
                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused"
                                                                                                    },
                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -49,7 +49,7 @@
                                                                         "model":  {
                                                                                       "textures":  {
                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
-                                                                                                       "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium",
                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
                                                                                                    },
                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -59,7 +59,7 @@
                                                                          "model":  {
                                                                                        "textures":  {
                                                                                                         "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
-                                                                                                        "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium",
                                                                                                         "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
                                                                                                     },
                                                                                        "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -69,7 +69,7 @@
                                                                          "model":  {
                                                                                        "textures":  {
                                                                                                         "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
-                                                                                                        "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium",
                                                                                                         "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
                                                                                                     },
                                                                                        "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -79,7 +79,7 @@
                                                                         "model":  {
                                                                                       "textures":  {
                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
-                                                                                                       "all":  "gtceu:block/casings/gcym/atomic_casing",
+                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_stable_titanium",
                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
                                                                                                    },
                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"

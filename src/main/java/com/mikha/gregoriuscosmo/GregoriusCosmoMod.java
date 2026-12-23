@@ -14,6 +14,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @Mod("gic")
 public class GregoriusCosmoMod {
     public GregoriusCosmoMod(IEventBus bus) {
+        AstroCoilsAndCasings.registerAll(GregoriusCosmoAddon.REGISTRATE);
         GregoriusCosmoAddon.REGISTRATE.registerEventListeners(bus);
         bus.addListener(MESingularityBridge::registerCapabilities);
         bus.addListener((RegisterPayloadHandlersEvent ev) -> {
@@ -25,7 +26,7 @@ public class GregoriusCosmoMod {
         });
 
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent ev) -> {
-            PlanetaryCoreDrill.registerEmiRecipes(ev.getServer().getRecipeManager());
+            // PlanetaryCoreDrill.registerEmiRecipes(ev.getServer().getRecipeManager());
             EndgameAssemblers.registerTestRecipes(ev.getServer().getRecipeManager());
             GicProgressionRecipes.registerAll(ev.getServer().getRecipeManager());
         });

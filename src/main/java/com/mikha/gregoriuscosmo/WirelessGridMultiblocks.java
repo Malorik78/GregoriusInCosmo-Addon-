@@ -83,7 +83,7 @@ public class WirelessGridMultiblocks {
                 .langValue("Quantum Energy Monument")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
                 .rotationState(RotationState.NON_Y_AXIS)
-                .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
+                .appearanceBlock(() -> GCYMBlocks.CASING_ATOMIC.get())
                 .pattern(def -> FactoryBlockPattern.start()
                         .aisle("CCCCC", "CGGGC", "CGGGC", "CGGGC", "CGGGC", "CGGGC", "CGGGC", "CCCCC")
                         .aisle("CFFFC", "G---G", "G---G", "G---G", "G---G", "G---G", "G---G", "CFFFC")
@@ -97,14 +97,14 @@ public class WirelessGridMultiblocks {
                         .where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
                         .where('-', Predicates.any())
                         .build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/stress_proof_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
 
         ENERGY_DIFFUSER_CUBE = reg.multiblock("energy_diffuser_cube", EnergyDiffuserMachine::new)
                 .langValue("Energy Diffuser & Step-Down Cube")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
                 .rotationState(RotationState.NON_Y_AXIS)
-                .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
+                .appearanceBlock(() -> GCYMBlocks.CASING_ATOMIC.get())
                 .pattern(def -> FactoryBlockPattern.start()
                         .aisle("CCC", "CGC", "CCC")
                         .aisle("CFC", "G-G", "CFC")
@@ -115,14 +115,14 @@ public class WirelessGridMultiblocks {
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('-', Predicates.any())
                         .build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/stress_proof_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
 
         DIMENSIONAL_TRANSMITTER = reg.multiblock("dimensional_transmitter", DimensionalTransmitterMachine::new)
                 .langValue("Dimensional Transmitter Rack")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
                 .rotationState(RotationState.NON_Y_AXIS)
-                .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
+                .appearanceBlock(() -> GCYMBlocks.CASING_ATOMIC.get())
                 .pattern(def -> FactoryBlockPattern.start()
                         .aisle("C", "F", "G", "F", "C")
                         .aisle("K", "T", "G", "F", "C")
@@ -132,14 +132,14 @@ public class WirelessGridMultiblocks {
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('T', Predicates.blocks(TRANSMITTER_BEACON_HATCH.get()).setExactLimit(1))
                         .build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/stress_proof_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .register();
 
         DIMENSIONAL_RECEIVER = reg.multiblock("dimensional_receiver", DimensionalReceiverMachine::new)
                 .langValue("Dimensional Receiver Rack")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
                 .rotationState(RotationState.NON_Y_AXIS)
-                .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
+                .appearanceBlock(() -> GCYMBlocks.CASING_ATOMIC.get())
                 .pattern(def -> FactoryBlockPattern.start()
                         .aisle("C", "F", "G", "F", "C")
                         .aisle("K", "R", "G", "F", "C")
@@ -149,7 +149,7 @@ public class WirelessGridMultiblocks {
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('R', Predicates.blocks(RECEIVER_BEACON_HATCH.get()).setExactLimit(1))
                         .build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/stress_proof_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .register();
     }
 

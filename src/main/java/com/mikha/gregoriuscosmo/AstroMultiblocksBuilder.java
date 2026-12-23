@@ -59,15 +59,15 @@ public class AstroMultiblocksBuilder {
                 .langValue("Квазар-генератор в кольцах")
                 .recipeTypes(QUASAR_GENERATOR_RECIPES)
                 .rotationState(RotationState.NON_Y_AXIS)
-                .appearanceBlock(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR)
+                .appearanceBlock(AstroCoilsAndCasings.CASING_DIMENSIONAL_RIFT)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/quasar_ring_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
-                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR.get())).where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)).where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.SUBSTATION_OUTPUT_ENERGY).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.OUTPUT_LASER).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2))).where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
-                        .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
+                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_DIMENSIONAL_RIFT.get())).where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)).where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_DIMENSIONAL_RIFT.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.SUBSTATION_OUTPUT_ENERGY).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.OUTPUT_LASER).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2))).where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
+                        .where('F', Predicates.blocks(AstroCoilsAndCasings.COIL_GRAVITON_TITANIUM.get()))
                         .where('L', Predicates.blocks(GTBlocks.FUSION_COIL.get()))
                         .where('-', Predicates.any()).build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_sturdy_hsse"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
 
         STELLAR_SPLITTER = reg.multiblock("stellar_splitter", StellarSplitterMachine::new)
@@ -75,7 +75,7 @@ public class AstroMultiblocksBuilder {
                 .recipeTypes(STELLAR_SPLITTER_RECIPES)
                 .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(AstroCoilsAndCasings.CASING_QUANTUM_LITHOGRAPHY)
-                .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
+                .recipeModifiers(GTRecipeModifiers.OC_NON_PERFECT)
                 .pattern(def -> loadPattern("/assets/gic/stellar_splitter_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
                         .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_QUANTUM_LITHOGRAPHY.get())).where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)).where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_QUANTUM_LITHOGRAPHY.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2))).where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
@@ -100,7 +100,7 @@ public class AstroMultiblocksBuilder {
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GTBlocks.FUSION_COIL.get()))
                         .where('-', Predicates.any()).build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_tungstensteel"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
 
         DARK_MATTER_EXTRACTOR = reg.multiblock("dark_matter_extractor", DarkMatterExtractorMachine::new)
@@ -118,7 +118,7 @@ public class AstroMultiblocksBuilder {
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GTBlocks.FUSION_COIL.get()))
                         .where('-', Predicates.any()).build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_robust_tungstensteel"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
 
         HADRON_COLLIDER = reg.multiblock("hadron_collider", HadronColliderMachine::new)
@@ -136,42 +136,42 @@ public class AstroMultiblocksBuilder {
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
                         .where('-', Predicates.any()).build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_tungstensteel"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
 
         ORBITAL_SIPHON = reg.multiblock("orbital_siphon", OrbitalSiphonMachine::new)
                 .langValue("Orbital Gas & Plasma Siphon")
                 .recipeTypes(ORBITAL_SIPHON_RECIPES)
                 .rotationState(RotationState.NON_Y_AXIS)
-                .appearanceBlock(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR)
+                .appearanceBlock(AstroCoilsAndCasings.CASING_ASTRO_THERMAL)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
                 .pattern(def -> loadPattern("/assets/gic/orbital_siphon_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
-                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR.get()))
+                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_ASTRO_THERMAL.get()))
                         .where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                        .where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
+                        .where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_ASTRO_THERMAL.get()).or(Predicates.autoAbilities(def.getRecipeTypes())).or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)).or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
                         .where('-', Predicates.any()).build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_stable_titanium"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
 
         SINGULARITY_STORAGE = reg.multiblock("singularity_storage", SingularityStorageMachine::new)
                 .langValue("Singularity Storage")
                 .recipeTypes(GTRecipeTypes.DUMMY_RECIPES).alwaysTryModifyRecipe(false)
                 .rotationState(RotationState.NON_Y_AXIS)
-                .appearanceBlock(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR)
+                .appearanceBlock(AstroCoilsAndCasings.CASING_ASTRO_THERMAL)
                 .pattern(def -> loadPattern("/assets/gic/singularity_storage_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
-                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR.get()))
+                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_ASTRO_THERMAL.get()))
                         .where('M', Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                        .where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR.get()).or(Predicates.abilities(PartAbility.IMPORT_ITEMS, PartAbility.EXPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS)))
+                        .where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_ASTRO_THERMAL.get()).or(Predicates.abilities(PartAbility.IMPORT_ITEMS, PartAbility.EXPORT_ITEMS, PartAbility.IMPORT_FLUIDS, PartAbility.EXPORT_FLUIDS)))
                         .where('G', Predicates.blocks(GTBlocks.FUSION_GLASS.get()))
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
                         .where('-', Predicates.any()).build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_stable_titanium"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .hasBER(true).register();
 
 
@@ -889,7 +889,7 @@ ps.popPose();
                         for (int oz : new int[]{-1, 0, 1}) {
                             var bp = net.minecraft.core.BlockPos.containing(bx + ox, by + oy, bz + oz);
                             var st = lvl.getBlockState(bp);
-                            if (!st.isAir() && st.getDestroySpeed(lvl, bp) >= 0f && !st.is(AstroCoilsAndCasings.CASING_GRAVIMETRIC_QUASAR.get()) && !st.is(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()) && !st.is(GTBlocks.FUSION_GLASS.get()) && !st.is(GTBlocks.SUPERCONDUCTING_COIL.get()) && !st.is(GTBlocks.FUSION_COIL.get())) {
+                            if (!st.isAir() && st.getDestroySpeed(lvl, bp) >= 0f && !st.is(AstroCoilsAndCasings.CASING_ASTRO_THERMAL.get()) && !st.is(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()) && !st.is(GTBlocks.FUSION_GLASS.get()) && !st.is(GTBlocks.SUPERCONDUCTING_COIL.get()) && !st.is(GTBlocks.FUSION_COIL.get())) {
                                 lvl.removeBlock(bp, false);
                             }
                         }

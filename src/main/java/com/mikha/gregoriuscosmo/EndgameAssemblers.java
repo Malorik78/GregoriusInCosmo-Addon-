@@ -86,11 +86,11 @@ public class EndgameAssemblers {
                 .rotationState(RotationState.NON_Y_AXIS)
                 .recipeTypes(COSMIC_COMPONENT_RECIPES, GTRecipeTypes.ASSEMBLER_RECIPES)
                 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
-                .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
+                .appearanceBlock(() -> AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get())
                 .pattern(def -> AstroMultiblocksBuilder.loadPattern("/assets/gic/cosmic_component_assembler_shape.txt")
                         .where('K', Predicates.controller(Predicates.blocks(def.get())))
-                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_STELLAR_CONTAINMENT.get()))
-                        .where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_STELLAR_CONTAINMENT.get())
+                        .where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get()))
+                        .where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get())
                                 .or(Predicates.autoAbilities(def.getRecipeTypes()))
                                 .or(Predicates.abilities(PartAbility.MAINTENANCE, PartAbility.PARALLEL_HATCH))
                                 .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
@@ -98,7 +98,7 @@ public class EndgameAssemblers {
                         .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                         .where('L', Predicates.blocks(GCYMBlocks.CASING_LASER_SAFE_ENGRAVING.get()))
                         .where('-', Predicates.any()).build())
-                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                .workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_clean_stainless_steel"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
                 .register();
 
         QUANTUM_CIRCUIT_ASSEMBLER = reg.multiblock("quantum_circuit_assembler", DiagnosticWorkableMultiblock::new)
@@ -106,11 +106,11 @@ public class EndgameAssemblers {
                 .rotationState(RotationState.NON_Y_AXIS)
                 .recipeTypes(QUANTUM_CIRCUIT_RECIPES, GTRecipeTypes.CIRCUIT_ASSEMBLER_RECIPES)
 .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
-.appearanceBlock(GCYMBlocks.CASING_ATOMIC)
+.appearanceBlock(() -> AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get())
 .pattern(def -> AstroMultiblocksBuilder.loadPattern("/assets/gic/quantum_circuit_assembler_shape.txt")
 .where('K', Predicates.controller(Predicates.blocks(def.get())))
-.where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_STELLAR_CONTAINMENT.get()))
-.where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_STELLAR_CONTAINMENT.get())
+.where('C', Predicates.blocks(AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get()))
+.where('H', Predicates.blocks(AstroCoilsAndCasings.CASING_ORBITAL_TRUSS.get())
 .or(Predicates.autoAbilities(def.getRecipeTypes()))
 .or(Predicates.abilities(PartAbility.MAINTENANCE, PartAbility.PARALLEL_HATCH))
 .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2)))
@@ -118,7 +118,7 @@ public class EndgameAssemblers {
 .where('F', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
 .where('L', Predicates.blocks(GTBlocks.FUSION_COIL.get()))
 .where('-', Predicates.any()).build())
-.workableCasingModel(ResourceLocation.parse("gtceu:block/casings/gcym/atomic_casing"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+.workableCasingModel(ResourceLocation.parse("gtceu:block/casings/solid/machine_casing_clean_stainless_steel"), ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
 .register();
 }
 public static class DiagnosticWorkableMultiblock extends WorkableElectricMultiblockMachine {

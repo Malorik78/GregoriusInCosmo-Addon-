@@ -1,1 +1,1 @@
-{"textures":{"all":"gtceu:block/casings/gcym/stress_proof_casing"},"parent":"minecraft:block/cube_all"}
+{"parent":"minecraft:block/cube_all","textures":{"all":"gtceu:block/casings/solid/machine_casing_robust_tungstensteel"}}

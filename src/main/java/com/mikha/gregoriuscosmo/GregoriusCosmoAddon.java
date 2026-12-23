@@ -44,8 +44,7 @@ public class GregoriusCosmoAddon implements IGTAddon {
         AstroFusionMultiblocks.registerAll(REGISTRATE);
         PlanetaryCoreDrill.registerAll(REGISTRATE);
         EndgameAssemblers.registerAll(REGISTRATE);
-        AstroCoilsAndCasings.registerAll(REGISTRATE);
-        AstroComponentsAndCircuits.registerAll(REGISTRATE);
+                AstroComponentsAndCircuits.registerAll(REGISTRATE);
     }
 
     @Override

@@ -1,0 +1,133 @@
+11x11x11
+-----------
+   CCCCC   
+  CCCCCCC  
+ CCCCCCCCC 
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+ CCCCCCCCC 
+  CCCCCCC  
+   CCCCC   
+---
+    FFF    
+    F F    
+           
+           
+F         F
+F    F    F
+F         F
+           
+           
+    F F    
+    FFF    
+---
+    CFC    
+    C C    
+           
+           
+C         C
+C    F    C
+C         C
+           
+           
+    C C    
+    CFC    
+---
+    FFF    
+    C C    
+           
+           
+F         F
+C         C
+F         F
+           
+           
+    C C    
+    FFF    
+---
+  CCFFFCC  
+ C       C 
+C         C
+F         F
+F         F
+F         F
+F         F
+F         F
+C         C
+ C       C 
+  CCFFFCC  
+---
+  CCFFFCC  
+ C       C 
+C         C
+F         F
+F         F
+F   @C    F
+F         F
+F         F
+C         C
+ C       C 
+  CCFFFCC  
+---
+  CCFFFCC  
+ C       C 
+C         C
+F         F
+F         F
+F         F
+F         F
+F         F
+C         C
+ C       C 
+  CCFFFCC  
+---
+    FFF    
+    C C    
+           
+           
+F         F
+C         C
+F         F
+           
+           
+    C C    
+    FFF    
+---
+    CFC    
+    C C    
+           
+           
+C         C
+C    F    C
+C         C
+           
+           
+    C C    
+    CFC    
+---
+    FFF    
+    F F    
+           
+           
+F         F
+F    F    F
+F         F
+           
+           
+    F F    
+    FFF    
+---
+    CCC    
+    CCC    
+           
+           
+CC       CC
+CC  CFC  CC
+CC       CC
+           
+           
+    CCC    
+    CCC

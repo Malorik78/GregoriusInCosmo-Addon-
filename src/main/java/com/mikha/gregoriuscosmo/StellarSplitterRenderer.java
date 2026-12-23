@@ -35,8 +35,8 @@ public class StellarSplitterRenderer implements BlockEntityRenderer<BlockEntity>
         if (!(mbe.getMetaMachine() instanceof AstroMultiblocksBuilder.StellarSplitterMachine splitter)) return;
         if (!splitter.isFormed() || !splitter.isActive()) return;
 
-        float progress = (float) splitter.recipeLogic.getProgressPercent();
         float time = (be.getLevel() != null ? be.getLevel().getGameTime() : 0L) + partialTick;
+        float rawProg = (float) splitter.recipeLogic.getProgressPercent(); float progress = (rawProg <= 0.01f) ? (float)((time % 100.0f) / 100.0f) : rawProg;
         Direction facing = splitter.getFrontFacing();
 
         // Смещаем центр рендера внутрь колец Звёздного Инкубатора (на 5 блоков назад от лицевой панели и на 4 блока вверх)

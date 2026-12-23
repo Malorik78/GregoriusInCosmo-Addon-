@@ -44,7 +44,7 @@ public class AstroMaterials {
                 .color(color)
                 .iconSet(iconSet)
                 .blastTemp(blastTemp)
-                .rotorStats(rotorSpeed, rotorDamage, (float) rotorSpeed / 100.0f, rotorDurability)
+                .rotorStats(rotorSpeed, rotorDamage, 10.0f + (rotorSpeed / 100.0f), rotorDurability)
                 .flags(
                         MaterialFlags.GENERATE_PLATE,
                                                 MaterialFlags.GENERATE_DENSE,

@@ -12,7 +12,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
@@ -58,13 +57,13 @@ public class AstroCoilsAndCasings {
     public static BlockEntry<CoilBlock> COIL_AETHER_QUARK;
     public static BlockEntry<CoilBlock> COIL_COSMIC_INFINITY;
 
-        public static BlockEntry<Block> CASING_ORBITAL_TRUSS;
+    public static BlockEntry<Block> CASING_ORBITAL_TRUSS;
     public static BlockEntry<Block> CASING_ASTRO_THERMAL;
     public static BlockEntry<Block> CASING_QUANTUM_LITHOGRAPHY;
-    public static BlockEntry<Block> CASING_GRAVIMETRIC_QUASAR;
     public static BlockEntry<Block> CASING_STELLAR_CONTAINMENT;
     public static BlockEntry<Block> CASING_GRAVITON_FIELD;
     public static BlockEntry<Block> CASING_DIMENSIONAL_RIFT;
+    public static BlockEntry<Block> CASING_GRAVIMETRIC_QUASAR;
     public static BlockEntry<Block> CASING_INFINITY_SINGULARITY;
 
     private static BlockEntry<CoilBlock> regCoil(GTRegistrate reg, String id, String lang, AstroCoilTier tier) {
@@ -89,19 +88,22 @@ public class AstroCoilsAndCasings {
                 .register();
     }
 
+    private static boolean initialized = false;
     public static void registerAll(GTRegistrate reg) {
+        if (initialized) return;
+        initialized = true;
         COIL_STELLAR_SUPERALLOY = regCoil(reg, "coil_stellar_superalloy", "Stellar Superalloy Coil Block (12,600K)", AstroCoilTier.STELLAR_SUPERALLOY);
         COIL_GRAVITON_TITANIUM = regCoil(reg, "coil_graviton_titanium", "Graviton-Titanium Coil Block (14,400K)", AstroCoilTier.GRAVITON_TITANIUM);
         COIL_AETHER_QUARK = regCoil(reg, "coil_aether_quark", "Aether-Quark Coil Block (16,200K)", AstroCoilTier.AETHER_QUARK);
         COIL_COSMIC_INFINITY = regCoil(reg, "coil_cosmic_infinity", "Cosmic Infinity Coil Block (18,000K)", AstroCoilTier.COSMIC_INFINITY);
 
-                CASING_ORBITAL_TRUSS = regCasing(reg, "casing_orbital_truss", "Orbital Truss Casing (HV-EV)");
+        CASING_ORBITAL_TRUSS = regCasing(reg, "casing_orbital_truss", "Orbital Truss Casing (HV-EV)");
         CASING_ASTRO_THERMAL = regCasing(reg, "casing_astro_thermal", "Astro-Thermal Containment Casing (IV-LuV)");
         CASING_QUANTUM_LITHOGRAPHY = regCasing(reg, "casing_quantum_lithography", "Quantum Lithography Casing (ZPM-UV)");
-        CASING_GRAVIMETRIC_QUASAR = regCasing(reg, "casing_gravimetric_quasar", "Gravimetric Quasar Casing (UXV-OpV)");
         CASING_STELLAR_CONTAINMENT = regCasing(reg, "casing_stellar_containment", "Stellar Containment Machine Casing (UEV)");
         CASING_GRAVITON_FIELD = regCasing(reg, "casing_graviton_field", "Graviton Field Machine Casing (UIV)");
         CASING_DIMENSIONAL_RIFT = regCasing(reg, "casing_dimensional_rift", "Dimensional Rift Machine Casing (UXV)");
+        CASING_GRAVIMETRIC_QUASAR = regCasing(reg, "casing_gravimetric_quasar", "Gravimetric Quasar Casing (UXV-OpV)");
         CASING_INFINITY_SINGULARITY = regCasing(reg, "casing_infinity_singularity", "Infinity Singularity Machine Casing (OpV)");
     }
 }
