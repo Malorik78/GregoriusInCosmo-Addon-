@@ -122,10 +122,10 @@ public class GicProgressionRecipes {
         }
         if (SpaceElevatorBuilder.SPACE_ELEVATOR != null) {
             addIfAbsent(rm, out, asm, "ctrl_space_elevator", b -> b.inputItems(getOwnItem("casing_astro_thermal", 6)).inputItems(getGtItem("luv_electric_motor", 4)).inputItems(getGtItem("luv_emitter", 2)).inputItems(getGtItem("quantum_star", 1)).outputItems(SpaceElevatorBuilder.SPACE_ELEVATOR.asStack(1)).duration(300).EUt(GTValues.VA[GTValues.LuV]));
-            addIfAbsent(rm, out, asm, "elevator_base_casing", b -> b.inputItems(getPart(TagPrefix.frameGt, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 1)).inputItems(getPart(TagPrefix.plateDense, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 2)).outputItems(getOwnItem("space_elevator_base_casing", 2)).duration(140).EUt(GTValues.VA[GTValues.LuV]));
+            addIfAbsent(rm, out, asm, "elevator_base_casing", b -> b.inputItems(getPart(TagPrefix.frameGt, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 1)).inputItems(getPart(TagPrefix.plateDense, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 2)).outputItems(getOwnItem("space_elevator_base", 2)).duration(140).EUt(GTValues.VA[GTValues.LuV]));
             addIfAbsent(rm, out, asm, "elevator_cable_block", b -> b.inputItems(getPart(TagPrefix.wireGtOctal, GTMaterials.NiobiumTitanium, 4)).inputItems(getPart(TagPrefix.rodLong, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 4)).outputItems(getOwnItem("space_elevator_cable", 4)).duration(140).EUt(GTValues.VA[GTValues.LuV]));
-            addIfAbsent(rm, out, asm, "elevator_motor_block", b -> b.inputItems(getOwnItem("space_elevator_base_casing", 1)).inputItems(getGtItem("luv_electric_motor", 2)).inputItems(getPart(TagPrefix.gear, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 4)).outputItems(getOwnItem("space_elevator_motor", 1)).duration(160).EUt(GTValues.VA[GTValues.LuV]));
-            addIfAbsent(rm, out, asm, "elevator_space_port", b -> b.inputItems(getOwnItem("space_elevator_base_casing", 1)).inputItems(getGtItem("luv_conveyor_module", 2)).inputItems(getGtItem("luv_sensor", 1)).outputItems(getOwnItem("space_port", 1)).duration(160).EUt(GTValues.VA[GTValues.LuV]));
+            addIfAbsent(rm, out, asm, "elevator_motor_block", b -> b.inputItems(getOwnItem("space_elevator_base", 1)).inputItems(getGtItem("luv_electric_motor", 2)).inputItems(getPart(TagPrefix.gear, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 4)).outputItems(getOwnItem("space_elevator_motor", 1)).duration(160).EUt(GTValues.VA[GTValues.LuV]));
+            addIfAbsent(rm, out, asm, "elevator_space_port", b -> b.inputItems(getOwnItem("space_elevator_base", 1)).inputItems(getGtItem("luv_conveyor_module", 2)).inputItems(getGtItem("luv_sensor", 1)).outputItems(getOwnItem("spaceport_floor", 1)).duration(160).EUt(GTValues.VA[GTValues.LuV]));
         }
 
         addIfAbsent(rm, out, asm, "craft_orbital_supply_capsule", b -> b.inputItems(getPart(TagPrefix.plate, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 8)).inputItems(getPart(TagPrefix.ring, AstroMaterials.ASTRO_OSMIRIDIUM_STEEL, 4)).inputItems(getGtItem("luv_electric_pump", 1)).inputFluids(AstroMaterials.INTERSTELLAR_HYDROGEN.getFluid(4000)).outputItems(getGicItem("orbital_supply_capsule", 2)).duration(120).EUt(GTValues.VA[GTValues.LuV]));
@@ -174,11 +174,11 @@ addIfAbsent(rm, out, asm, "ctrl_energy_monument", b -> b.inputItems(getGicItem("
 }
         addIfAbsent(rm, out, asm, "craft_wireless_energy_in", b -> b.inputItems(getGtItem("uev_energy_input_hatch", 1)).inputItems(getGtItem("uev_field_generator", 1)).inputItems(getGicItem("stellar_processor", 2)).outputItems(getOwnItem("wireless_energy_input_hatch", 1)).duration(200).EUt(GTValues.VA[GTValues.UEV]));
         addIfAbsent(rm, out, asm, "craft_wireless_energy_out", b -> b.inputItems(getGtItem("uev_energy_output_hatch", 1)).inputItems(getGtItem("uev_emitter", 2)).inputItems(getGicItem("stellar_processor", 2)).outputItems(getOwnItem("wireless_energy_output_hatch", 1)).duration(200).EUt(GTValues.VA[GTValues.UEV]));
-        addIfAbsent(rm, out, asm, "ctrl_fusion_mk4_uhv", b -> b.inputItems(getGtItem("fusion_machine_casing_mk3", 4)).inputItems(getGtItem("uhv_field_generator", 4)).inputItems(getGtItem("wetware_mainframe", 2)).inputFluids(GTMaterials.Neutronium.getFluid(2304)).outputItems(getOwnItem("cosmic_fusion_reactor_mk4", 1)).duration(400).EUt(GTValues.VA[GTValues.UHV]));
-addIfAbsent(rm, out, asm, "ctrl_fusion_mk5_uev", b -> b.inputItems(getOwnItem("cosmic_fusion_reactor_mk4", 1)).inputItems(getOwnItem("casing_stellar_containment", 4)).inputItems(getGtItem("uev_field_generator", 4)).inputItems(getGicItem("stellar_mainframe", 2)).inputFluids(AstroMaterials.SOLAR_CORONA_PLASMA.getFluid(8000)).outputItems(getOwnItem("cosmic_fusion_reactor_mk5", 1)).duration(400).EUt(GTValues.VA[GTValues.UEV]));
-addIfAbsent(rm, out, asm, "ctrl_fusion_mk6_uiv", b -> b.inputItems(getOwnItem("cosmic_fusion_reactor_mk5", 1)).inputItems(getOwnItem("casing_graviton_field", 4)).inputItems(getGtItem("uiv_field_generator", 4)).inputItems(getGicItem("graviton_mainframe", 2)).inputFluids(AstroMaterials.POSITRON_PLASMA.getFluid(8000)).outputItems(getOwnItem("cosmic_fusion_reactor_mk6", 1)).duration(400).EUt(GTValues.VA[GTValues.UIV]));
-addIfAbsent(rm, out, asm, "ctrl_fusion_mk7_uxv", b -> b.inputItems(getOwnItem("cosmic_fusion_reactor_mk6", 1)).inputItems(getOwnItem("casing_dimensional_rift", 4)).inputItems(getGtItem("uxv_field_generator", 4)).inputItems(getGicItem("aether_mainframe", 2)).inputFluids(AstroMaterials.GRAVITON_PLASMA.getFluid(8000)).outputItems(getOwnItem("cosmic_fusion_reactor_mk7", 1)).duration(400).EUt(GTValues.VA[GTValues.UXV]));
-addIfAbsent(rm, out, asm, "ctrl_fusion_mk8_opv", b -> b.inputItems(getOwnItem("cosmic_fusion_reactor_mk7", 1)).inputItems(getOwnItem("casing_infinity_singularity", 4)).inputItems(getGtItem("opv_field_generator", 4)).inputItems(getGicItem("cosmic_infinity_mainframe", 2)).inputFluids(AstroMaterials.VOID_TACHYON_PLASMA.getFluid(8000)).outputItems(getOwnItem("cosmic_fusion_reactor_mk8", 1)).duration(400).EUt(GTValues.VA[GTValues.OpV]));
+        addIfAbsent(rm, out, asm, "ctrl_fusion_mk4", b -> b.inputItems(getGtItem("fusion_casing_mk3", 4)).inputItems(getGtItem("uev_field_generator", 4)).inputItems(getGicItem("stellar_mainframe", 2)).inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA, 4000)).outputItems(getOwnItem("fusion_reactor_mk4", 1)).duration(400).EUt(GTValues.VA[GTValues.UEV]));
+        addIfAbsent(rm, out, asm, "ctrl_fusion_mk5", b -> b.inputItems(getOwnItem("fusion_reactor_mk4", 1)).inputItems(getOwnItem("casing_graviton_field", 4)).inputItems(getGtItem("uiv_field_generator", 4)).inputItems(getGicItem("graviton_mainframe", 2)).inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA, 8000)).outputItems(getOwnItem("fusion_reactor_mk5", 1)).duration(400).EUt(GTValues.VA[GTValues.UIV]));
+        addIfAbsent(rm, out, asm, "ctrl_mega_fusion_mk1", b -> b.inputItems(getGtItem("fusion_casing_mk3", 8)).inputItems(getGtItem("uhv_field_generator", 4)).inputItems(getGtItem("wetware_mainframe", 4)).inputFluids(GTMaterials.Neutronium.getFluid(4608)).outputItems(getOwnItem("mega_fusion_mk1", 1)).duration(440).EUt(GTValues.VA[GTValues.UHV]));
+        addIfAbsent(rm, out, asm, "ctrl_mega_fusion_mk2", b -> b.inputItems(getOwnItem("mega_fusion_mk1", 1)).inputItems(getOwnItem("casing_stellar_containment", 8)).inputItems(getGtItem("uev_field_generator", 4)).inputItems(getGicItem("stellar_mainframe", 4)).inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA, 8000)).outputItems(getOwnItem("mega_fusion_mk2", 1)).duration(480).EUt(GTValues.VA[GTValues.UEV]));
+        addIfAbsent(rm, out, asm, "ctrl_mega_fusion_mk3", b -> b.inputItems(getOwnItem("mega_fusion_mk2", 1)).inputItems(getOwnItem("casing_graviton_field", 8)).inputItems(getGtItem("uiv_field_generator", 4)).inputItems(getGicItem("graviton_mainframe", 4)).inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA, 16000)).outputItems(getOwnItem("mega_fusion_mk3", 1)).duration(520).EUt(GTValues.VA[GTValues.UIV]));
         if (AstroMultiblocksBuilder.HADRON_COLLIDER_RECIPES != null) {
             var col = AstroMultiblocksBuilder.HADRON_COLLIDER_RECIPES;
             addIfAbsent(rm, out, col, "collide_higgs_and_strange", b -> b.inputItems(getPart(TagPrefix.dust, AstroMaterials.PROTOSTELLAR_DUST, 8)).inputFluids(AstroMaterials.SOLAR_CORONA_PLASMA.getFluid(4000)).outputItems(getPart(TagPrefix.dust, AstroMaterials.HIGGS_BOSON, 4)).outputItems(getPart(TagPrefix.dust, AstroMaterials.STRANGE_MATTER, 2)).duration(140).EUt(GTValues.VA[GTValues.ZPM]));
@@ -241,11 +241,12 @@ registerTierProgression(rm, out, "uev", "stellar", GTValues.UEV, AstroMaterials.
 registerTierProgression(rm, out, "uiv", "graviton", GTValues.UIV, AstroMaterials.GRAVITON_TITANIUM, AstroMaterials.TACHYON_SINGULARITY_SC, AstroMaterials.GRAVITON_PLASMA, getOwnItem("coil_graviton_titanium", 2), getOwnItem("casing_graviton_field", 2));
 registerTierProgression(rm, out, "uxv", "aether", GTValues.UXV, AstroMaterials.AETHER_QUARK_MATRIX, AstroMaterials.VOID_ANTIMATTER_SC, AstroMaterials.DARK_MATTER_CONDENSATE, getOwnItem("coil_aether_quark", 2), getOwnItem("casing_dimensional_rift", 2));
 registerTierProgression(rm, out, "opv", "cosmic_infinity", GTValues.OpV, AstroMaterials.COSMIC_INFINITY_ALLOY, AstroMaterials.OMNIVERSAL_ABSOLUTE_SC, AstroMaterials.DEGENERATE_QUASAR_PLASMA, getOwnItem("coil_cosmic_infinity", 2), getOwnItem("casing_infinity_singularity", 2));
-if (changed[0]) rm.replaceRecipes(list);
+        if (patchHighTierSingleblocks(list)) changed[0] = true;
+        if (changed[0]) rm.replaceRecipes(list);
 }
 private static void registerTierProgression(RecipeManager rm, RecipeOutput out, String tKey, String pKey, int tier, Material alloy, Material sc, Material fluid, ItemStack coilOut, ItemStack casingOut) {
 long eut = GTValues.VA[tier];
-FluidStack fIn = fluid.getFluid(1000);
+FluidStack fIn = fluid.getFluid(1000); var asm = GTRecipeTypes.ASSEMBLER_RECIPES; addIfAbsent(rm, out, asm, tKey + "_energy_in_2a", b -> b.inputItems(getGtItem(tKey + "_machine_hull", 1)).inputItems(getPart(TagPrefix.wireGtSingle, sc, 2)).inputItems(getGicItem(pKey + "_processor", 2)).inputItems(getGtItem("uhv_voltage_coil", 2)).inputFluids(GTMaterials.SodiumPotassium.getFluid(12000)).outputItems(getGtItem(tKey + "_energy_input_hatch", 1)).duration(200).EUt(eut)); addIfAbsent(rm, out, asm, tKey + "_energy_out_2a", b -> b.inputItems(getGtItem(tKey + "_machine_hull", 1)).inputItems(getPart(TagPrefix.wireGtSingle, sc, 2)).inputItems(getGicItem(pKey + "_processor", 2)).inputItems(getGtItem("uhv_voltage_coil", 2)).inputFluids(GTMaterials.SodiumPotassium.getFluid(12000)).outputItems(getGtItem(tKey + "_energy_output_hatch", 1)).duration(200).EUt(eut)); addIfAbsent(rm, out, asm, tKey + "_energy_in_4a", b -> b.inputItems(getGtItem(tKey + "_energy_input_hatch", 2)).inputItems(getPart(TagPrefix.wireGtQuadruple, sc, 2)).inputItems(getGicItem(pKey + "_assembly", 2)).inputItems(getPart(TagPrefix.plate, alloy, 4)).inputFluids(GTMaterials.SodiumPotassium.getFluid(16000)).outputItems(getGtItem(tKey + "_energy_input_hatch_4a", 1)).duration(240).EUt(eut)); addIfAbsent(rm, out, asm, tKey + "_energy_out_4a", b -> b.inputItems(getGtItem(tKey + "_energy_output_hatch", 2)).inputItems(getPart(TagPrefix.wireGtQuadruple, sc, 2)).inputItems(getGicItem(pKey + "_assembly", 2)).inputItems(getPart(TagPrefix.plate, alloy, 4)).inputFluids(GTMaterials.SodiumPotassium.getFluid(16000)).outputItems(getGtItem(tKey + "_energy_output_hatch_4a", 1)).duration(240).EUt(eut)); addIfAbsent(rm, out, asm, tKey + "_energy_in_16a", b -> b.inputItems(getGtItem(tKey + "_energy_input_hatch_4a", 2)).inputItems(getPart(TagPrefix.wireGtOctal, sc, 2)).inputItems(getGicItem(pKey + "_supercomputer", 2)).inputItems(getPart(TagPrefix.plateDense, alloy, 4)).inputFluids(GTMaterials.SodiumPotassium.getFluid(24000)).outputItems(getGtItem(tKey + "_energy_input_hatch_16a", 1)).duration(300).EUt(eut)); addIfAbsent(rm, out, asm, tKey + "_energy_out_16a", b -> b.inputItems(getGtItem(tKey + "_energy_output_hatch_4a", 2)).inputItems(getPart(TagPrefix.wireGtOctal, sc, 2)).inputItems(getGicItem(pKey + "_supercomputer", 2)).inputItems(getPart(TagPrefix.plateDense, alloy, 4)).inputFluids(GTMaterials.SodiumPotassium.getFluid(24000)).outputItems(getGtItem(tKey + "_energy_output_hatch_16a", 1)).duration(300).EUt(eut)); addIfAbsent(rm, out, asm, tKey + "_energy_in_64a", b -> b.inputItems(getGtItem(tKey + "_energy_input_hatch_16a", 2)).inputItems(getPart(TagPrefix.wireGtHex, sc, 2)).inputItems(getGicItem(pKey + "_mainframe", 2)).inputItems(getPart(TagPrefix.plateDense, alloy, 4)).inputFluids(GTMaterials.SodiumPotassium.getFluid(32000)).outputItems(getGtItem(tKey + "_energy_input_hatch_64a", 1)).duration(360).EUt(eut)); addIfAbsent(rm, out, asm, tKey + "_energy_out_64a", b -> b.inputItems(getGtItem(tKey + "_energy_output_hatch_16a", 2)).inputItems(getPart(TagPrefix.wireGtHex, sc, 2)).inputItems(getGicItem(pKey + "_mainframe", 2)).inputItems(getPart(TagPrefix.plateDense, alloy, 4)).inputFluids(GTMaterials.SodiumPotassium.getFluid(32000)).outputItems(getGtItem(tKey + "_energy_output_hatch_64a", 1)).duration(360).EUt(eut));
 if (EndgameAssemblers.COSMIC_COMPONENT_RECIPES != null) {
 var compType = EndgameAssemblers.COSMIC_COMPONENT_RECIPES;
 addIfAbsent(rm, out, compType, tKey + "_motor", b -> b.inputItems(getPart(TagPrefix.rodLong, alloy, 4)).inputItems(getPart(TagPrefix.wireGtDouble, sc, 8)).inputItems(getPart(TagPrefix.ring, alloy, 4)).inputFluids(fIn).outputItems(getGtItem(tKey + "_electric_motor", 1)).duration(100).EUt(eut));
@@ -280,4 +281,126 @@ GTRecipeBuilder builder = type.recipeBuilder(id);
 spec.accept(builder);
 builder.save(out);
 }
+
+
+    private static boolean patchHighTierSingleblocks(java.util.List<RecipeHolder<?>> list) {
+        String[] tierPrefixes = {"uev_", "uiv_", "uxv_", "opv_"};
+        Material[] alloys = {AstroMaterials.STELLAR_SUPERALLOY, AstroMaterials.GRAVITON_TITANIUM, AstroMaterials.AETHER_QUARK_MATRIX, AstroMaterials.COSMIC_INFINITY_ALLOY};
+        Material[] scs = {AstroMaterials.CHRONO_NEUTRONIUM_SC, AstroMaterials.TACHYON_SINGULARITY_SC, AstroMaterials.VOID_ANTIMATTER_SC, AstroMaterials.OMNIVERSAL_ABSOLUTE_SC};
+        String[] coils = {"coil_stellar_superalloy", "coil_graviton_titanium", "coil_aether_quark", "coil_cosmic_infinity"};
+        String[] mainframes = {"stellar_mainframe", "graviton_mainframe", "aether_mainframe", "cosmic_infinity_mainframe"};
+        String[] glasses = {"fusion_glass", "fusion_glass", "fusion_glass", "fusion_glass"};
+
+        java.util.Map<String, net.minecraft.world.item.crafting.ShapedRecipe> uhvMap = new java.util.HashMap<>();
+        for (RecipeHolder<?> h : list) {
+            if (h.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe sr) {
+                ItemStack r = sr.getResultItem(null);
+                if (!r.isEmpty()) {
+                    ResourceLocation id = BuiltInRegistries.ITEM.getKey(r.getItem());
+                    if (id.getNamespace().equals("gtceu") && id.getPath().startsWith("uhv_")) {
+                        uhvMap.put(id.getPath().substring(4), sr);
+                    }
+                }
+            }
+        }
+
+        boolean any = false;
+        for (int i = 0; i < list.size(); i++) {
+            RecipeHolder<?> holder = list.get(i);
+            if (!(holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe sr)) continue;
+            ItemStack res = sr.getResultItem(null);
+            if (res.isEmpty()) continue;
+            ResourceLocation resId = BuiltInRegistries.ITEM.getKey(res.getItem());
+            if (!resId.getNamespace().equals("gtceu")) continue;
+            String path = resId.getPath();
+
+            int tIdx = -1;
+            for (int t = 0; t < tierPrefixes.length; t++) {
+                if (path.startsWith(tierPrefixes[t])) { tIdx = t; break; }
+            }
+            if (tIdx == -1) continue;
+
+            if (path.endsWith("_machine_hull")) {
+                var hullIngs = net.minecraft.core.NonNullList.withSize(6, net.minecraft.world.item.crafting.Ingredient.EMPTY);
+                var plateIng = net.minecraft.world.item.crafting.Ingredient.of(getPart(TagPrefix.plate, alloys[tIdx], 1));
+                var wireIng = net.minecraft.world.item.crafting.Ingredient.of(getPart(TagPrefix.wireGtSingle, scs[tIdx], 1));
+                var casingIng = net.minecraft.world.item.crafting.Ingredient.of(getGtItem(tierPrefixes[tIdx] + "machine_casing", 1));
+                hullIngs.set(0, plateIng); hullIngs.set(1, plateIng); hullIngs.set(2, plateIng);
+                hullIngs.set(3, wireIng); hullIngs.set(4, casingIng); hullIngs.set(5, wireIng);
+                var newPattern = new net.minecraft.world.item.crafting.ShapedRecipePattern(3, 2, hullIngs, java.util.Optional.empty());
+                list.set(i, new RecipeHolder<>(holder.id(), new net.minecraft.world.item.crafting.ShapedRecipe(sr.getGroup(), sr.category(), newPattern, res, sr.showNotification())));
+                any = true;
+                continue;
+            }
+
+            if (path.endsWith("_machine_casing") || path.endsWith("_energy_input_hatch") || path.endsWith("_energy_output_hatch")
+                || path.endsWith("_electric_motor") || path.endsWith("_electric_pump") || path.endsWith("_electric_piston")
+                || path.endsWith("_conveyor_module") || path.endsWith("_robot_arm") || path.endsWith("_emitter")
+                || path.endsWith("_sensor") || path.endsWith("_field_generator")) continue;
+
+            String suffix = path.substring(tierPrefixes[tIdx].length());
+            var tpl = uhvMap.get(suffix);
+            var srcPat = (tpl != null) ? tpl.pattern : sr.pattern;
+            var oldIngs = srcPat.ingredients();
+            var newIngs = net.minecraft.core.NonNullList.withSize(oldIngs.size(), net.minecraft.world.item.crafting.Ingredient.EMPTY);
+            boolean modified = (tpl != null);
+
+            for (int s = 0; s < oldIngs.size(); s++) {
+                var ing = oldIngs.get(s);
+                if (ing.isEmpty()) continue;
+                if (ing.toString().contains("circuits")) {
+                    newIngs.set(s, net.minecraft.world.item.crafting.Ingredient.of(getGicItem(mainframes[tIdx], 1)));
+                    modified = true;
+                    continue;
+                }
+                ItemStack[] stacks = ing.getItems();
+                if (stacks.length == 0) continue;
+                ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stacks[0].getItem());
+                String ip = itemId.getPath();
+                ItemStack rep = ItemStack.EMPTY;
+
+                if (ip.startsWith("uhv_")) {
+                    rep = getGtItem(tierPrefixes[tIdx] + ip.substring(4), 1);
+                } else if (ip.endsWith("_plate") && !ip.endsWith("_double_plate") && !ip.endsWith("_dense_plate") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.plate, alloys[tIdx], 1);
+                } else if (ip.endsWith("_wire") && !itemId.getNamespace().equals("gic")) {
+                    rep = getOwnItem(coils[tIdx], 1);
+                } else if (ip.endsWith("_cable") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.wireGtSingle, scs[tIdx], 1);
+                } else if (ip.endsWith("_rod") && !ip.endsWith("_long_rod") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.rod, alloys[tIdx], 1);
+                } else if (ip.endsWith("_long_rod") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.rodLong, alloys[tIdx], 1);
+                } else if (ip.endsWith("_rotor") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.rotor, alloys[tIdx], 1);
+                } else if (ip.endsWith("_gear") && !ip.endsWith("_small_gear") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.gear, alloys[tIdx], 1);
+                } else if (ip.endsWith("_small_gear") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.gearSmall, alloys[tIdx], 1);
+                } else if (ip.endsWith("_spring") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.spring, alloys[tIdx], 1);
+                } else if (ip.endsWith("_ring") && !itemId.getNamespace().equals("gic")) {
+                    rep = getPart(TagPrefix.ring, alloys[tIdx], 1);
+                } else if (ip.equals("glass") || ip.equals("tempered_glass") || ip.equals("cleanroom_glass")) {
+                    rep = getGtItem(glasses[tIdx], 1);
+                } else if (ip.contains("processor") || ip.contains("assembly") || ip.contains("supercomputer") || ip.contains("mainframe") || ip.contains("circuit")) {
+                    rep = getGicItem(mainframes[tIdx], 1);
+                }
+
+                if (!rep.isEmpty()) {
+                    newIngs.set(s, net.minecraft.world.item.crafting.Ingredient.of(rep));
+                    modified = true;
+                } else {
+                    newIngs.set(s, ing);
+                }
+            }
+
+            if (modified) {
+                var newPattern = new net.minecraft.world.item.crafting.ShapedRecipePattern(srcPat.width(), srcPat.height(), newIngs, java.util.Optional.empty());
+                list.set(i, new RecipeHolder<>(holder.id(), new net.minecraft.world.item.crafting.ShapedRecipe(sr.getGroup(), sr.category(), newPattern, res, sr.showNotification())));
+                any = true;
+            }
+        }
+        return any;
+    }
 }

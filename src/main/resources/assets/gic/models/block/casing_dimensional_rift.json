@@ -1,1 +1,1 @@
-{"textures":{"all":"gtceu:block/casings/solid/machine_casing_stable_titanium"},"parent":"minecraft:block/cube_all"}
+{"parent":"minecraft:block/cube_all","textures":{"all":"gic:block/casing_dimensional_rift"}}

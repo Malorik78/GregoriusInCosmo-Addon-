@@ -2,14 +2,14 @@
     "parent":  "minecraft:block/block",
     "machine":  "gic:nebula_condenser",
     "texture_overrides":  {
-                              "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel"
+                              "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel"
                           },
     "variants":  {
                      "is_formed=false,recipe_logic_status=idle":  {
                                                                       "model":  {
                                                                                     "textures":  {
                                                                                                      "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive",
-                                                                                                     "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel",
+                                                                                                     "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
                                                                                                      "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front"
                                                                                                  },
                                                                                     "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -18,9 +18,9 @@
                      "is_formed=false,recipe_logic_status=suspend":  {
                                                                          "model":  {
                                                                                        "textures":  {
-                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused_emissive",
-                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel",
-                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused"
+                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive",
+                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
+                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front"
                                                                                                     },
                                                                                        "parent":  "gtceu:block/machine/template/cube_all/sided"
                                                                                    }
@@ -29,7 +29,7 @@
                                                                      "model":  {
                                                                                    "textures":  {
                                                                                                     "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive",
-                                                                                                    "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel",
+                                                                                                    "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
                                                                                                     "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front"
                                                                                                 },
                                                                                    "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -38,9 +38,9 @@
                      "is_formed=true,recipe_logic_status=suspend":  {
                                                                         "model":  {
                                                                                       "textures":  {
-                                                                                                       "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused_emissive",
-                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel",
-                                                                                                       "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_paused"
+                                                                                                       "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_emissive",
+                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
+                                                                                                       "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front"
                                                                                                    },
                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"
                                                                                   }
@@ -49,7 +49,7 @@
                                                                         "model":  {
                                                                                       "textures":  {
                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
-                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel",
+                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
                                                                                                    },
                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -59,7 +59,7 @@
                                                                          "model":  {
                                                                                        "textures":  {
                                                                                                         "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
-                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel",
+                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
                                                                                                         "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
                                                                                                     },
                                                                                        "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -69,7 +69,7 @@
                                                                          "model":  {
                                                                                        "textures":  {
                                                                                                         "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
-                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel",
+                                                                                                        "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
                                                                                                         "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
                                                                                                     },
                                                                                        "parent":  "gtceu:block/machine/template/cube_all/sided"
@@ -79,7 +79,7 @@
                                                                         "model":  {
                                                                                       "textures":  {
                                                                                                        "overlay_front_emissive":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active_emissive",
-                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_tungstensteel",
+                                                                                                       "all":  "gtceu:block/casings/solid/machine_casing_robust_tungstensteel",
                                                                                                        "overlay_front":  "gtceu:block/multiblock/fusion_reactor/overlay_front_active"
                                                                                                    },
                                                                                       "parent":  "gtceu:block/machine/template/cube_all/sided"
