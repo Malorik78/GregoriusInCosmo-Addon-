@@ -14,7 +14,7 @@ Space-industrial and endgame addon for **GregTech CEu Modern** on **Minecraft 1.
 - **Planetary Integration**: Multi-planet core drilling and orbital gas harvesting support.
 
 ## Requirements
-- Minecraft `1.21.1` + `NeoForge` + `GregTech CEu Modern 7.0.2+`
+- Minecraft `1.21.1` + `NeoForge` + `GregTech CEu Modern (7.0.2+) and Unbound`
 
 ## License
 MIT License — see `LICENSE`.
