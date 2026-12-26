@@ -1,9 +1,6 @@
 package com.mikha.gregoriuscosmo;
 import com.gregtechceu.gtceu.api.machine.RotationState;
 
-import com.crist.celestech.astro.TipoAstro;
-import com.crist.celestech.cliente.astro.AstroAnimable;
-import com.crist.celestech.cliente.astro.AstroRenderer;
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;

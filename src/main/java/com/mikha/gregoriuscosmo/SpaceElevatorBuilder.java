@@ -2,14 +2,14 @@ package com.mikha.gregoriuscosmo;
 
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
+import com.gregtechceu.gtceu.api.machine.RotationState;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.multiblock.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
-import com.gregtechceu.gtceu.api.recipe.kind.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
+import com.gregtechceu.gtceu.api.recipe.kind.GTRecipe;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
-import com.gregtechceu.gtceu.data.block.GTBlocks;
 import com.gregtechceu.gtceu.data.material.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.GTRecipeModifiers;
 import com.gregtechceu.gtceu.data.recipe.GTRecipeTypes;
@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
 
 public class SpaceElevatorBuilder {
     public static BlockEntry<Block> BASE_CASING, SUPPORT_STRUCTURE, INTERNAL_STRUCTURE, MOTOR_CASING, ELEVATOR_CABLE, SPACEPORT_FLOOR;
@@ -46,13 +45,16 @@ public class SpaceElevatorBuilder {
         SPACE_ELEVATOR_RECIPES = GTRecipeTypes.register("space_elevator", GTRecipeTypes.MULTIBLOCK).setMaxIOSize(4, 6, 2, 2);
 
         SPACE_ELEVATOR = reg.multiblock("space_elevator", SpaceElevatorMachine::new)
-                .langValue("Космический лифт")
+                .langValue("Space Elevator")
                 .recipeTypes(SPACE_ELEVATOR_RECIPES)
+                .rotationState(RotationState.NON_Y_AXIS)
                 .appearanceBlock(BASE_CASING)
-                .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT_SUBTICK)
+                .recipeModifiers(GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_PERFECT)
                 .pattern(def -> {
                     FactoryBlockPattern pat = FactoryBlockPattern.start();
-                    try (BufferedReader br = new BufferedReader(new InputStreamReader(SpaceElevatorBuilder.class.getResourceAsStream("/assets/gic/space_elevator_shape.txt"), StandardCharsets.UTF_8))) { for (String line : br.lines().filter(l -> !l.isBlank()).toList()) pat.aisle(line.split(",")); } catch (Exception e) { throw new RuntimeException(e); }
+                    try (BufferedReader br = new BufferedReader(new InputStreamReader(SpaceElevatorBuilder.class.getResourceAsStream("/assets/gic/space_elevator_shape.txt"), StandardCharsets.UTF_8))) {
+                        for (String line : br.lines().filter(l -> !l.isBlank()).toList()) pat.aisle(line.split(","));
+                    } catch (Exception e) { throw new RuntimeException(e); }
                     return pat.where('K', Predicates.controller(Predicates.blocks(def.get())))
                             .where('A', Predicates.blocks(SPACEPORT_FLOOR.get()))
                             .where('B', Predicates.blocks(ELEVATOR_CABLE.get()))
@@ -63,7 +65,11 @@ public class SpaceElevatorBuilder {
                                     .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)))
                             .where('E', Predicates.blocks(SUPPORT_STRUCTURE.get()))
                             .where('F', Predicates.blocks(INTERNAL_STRUCTURE.get()))
-                            .where('H', Predicates.frames(GTMaterials.Neutronium)).where('M', Predicates.blocks(BASE_CASING.get())).where('I', Predicates.blocks(INTERNAL_STRUCTURE.get())).where('X', Predicates.blocks(SUPPORT_STRUCTURE.get())).where('-', Predicates.air())
+                            .where('H', Predicates.frames(GTMaterials.Neutronium))
+                            .where('M', Predicates.blocks(BASE_CASING.get()))
+                            .where('I', Predicates.blocks(INTERNAL_STRUCTURE.get()))
+                            .where('X', Predicates.blocks(SUPPORT_STRUCTURE.get()))
+                            .where('-', Predicates.any())
                             .build();
                 })
                 .workableCasingModel(ResourceLocation.parse("gic:block/space_elevator/base_casing"),
@@ -75,7 +81,7 @@ public class SpaceElevatorBuilder {
         public SpaceElevatorMachine(IMachineBlockEntity holder) { super(holder); }
         @Override
         public boolean beforeWorking(GTRecipe recipe) {
-            BlockPos top = getPos().above(5);
+            BlockPos top = getPos().above(35);
             if (getLevel() != null && !getLevel().canSeeSky(top)) return false;
             return super.beforeWorking(recipe);
         }

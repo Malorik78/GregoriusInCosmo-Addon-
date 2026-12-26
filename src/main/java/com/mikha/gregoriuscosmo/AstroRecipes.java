@@ -1,13 +1,19 @@
 package com.mikha.gregoriuscosmo;
-import com.gregtechceu.gtceu.api.fluid.store.FluidStorageKeys;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.fluid.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.tag.TagPrefix;
+import com.gregtechceu.gtceu.data.block.GTBlocks;
+import com.gregtechceu.gtceu.data.item.GTItems;
 import com.gregtechceu.gtceu.data.material.GTMaterials;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 public class AstroRecipes {
-    public static void init(RecipeOutput provider) { if (AstroMultiblocksBuilder.ORBITAL_SIPHON_RECIPES == null) return;
+    public static void init(RecipeOutput provider) {
+        if (AstroMultiblocksBuilder.ORBITAL_SIPHON_RECIPES == null) return;
+
         AstroMultiblocksBuilder.ORBITAL_SIPHON_RECIPES.recipeBuilder("siphon_interstellar_mix")
                 .outputItems(TagPrefix.dust, AstroMaterials.COSMIC_DUST, 16)
                 .outputFluids(AstroMaterials.INTERSTELLAR_HYDROGEN.getFluid(16000), AstroMaterials.RIFT_ETHER.getFluid(2000))
@@ -114,5 +120,85 @@ public class AstroRecipes {
                 .duration(100)
                 .EUt(GTValues.VA[GTValues.UHV])
                 .save(provider);
+
+        initGreenhouseRecipes(provider);
     }
+
+    private static void initGreenhouseRecipes(RecipeOutput provider) {
+        if (GregoriusCosmoAddon.GREENHOUSE_RECIPES == null) return;
+
+        addTree(provider, "oak", Items.OAK_SAPLING, Items.OAK_LOG, Items.APPLE);
+        addTree(provider, "spruce", Items.SPRUCE_SAPLING, Items.SPRUCE_LOG, null);
+        addTree(provider, "birch", Items.BIRCH_SAPLING, Items.BIRCH_LOG, null);
+        addTree(provider, "jungle", Items.JUNGLE_SAPLING, Items.JUNGLE_LOG, null);
+        addTree(provider, "acacia", Items.ACACIA_SAPLING, Items.ACACIA_LOG, null);
+addTree(provider, "dark_oak", Items.DARK_OAK_SAPLING, Items.DARK_OAK_LOG, Items.APPLE);
+addTree(provider, "mangrove", Items.MANGROVE_PROPAGULE, Items.MANGROVE_LOG, null);
+addTree(provider, "cherry", Items.CHERRY_SAPLING, Items.CHERRY_LOG, null);
+addTree(provider, "crimson", Items.CRIMSON_FUNGUS, Items.CRIMSON_STEM, Items.SHROOMLIGHT);
+addTree(provider, "warped", Items.WARPED_FUNGUS, Items.WARPED_STEM, Items.SHROOMLIGHT);
+// Гевея (резиновое дерево GregTech)
+GregoriusCosmoAddon.GREENHOUSE_RECIPES.recipeBuilder("greenhouse_rubber_tree")
+.notConsumable(GTBlocks.RUBBER_SAPLING.asItem())
+.inputFluids(GTMaterials.Water.getFluid(1000))
+.outputItems(GTBlocks.RUBBER_LOG.asItem(), 16)
+.outputItems(GTItems.STICKY_RESIN.asItem(), 8)
+.chancedOutput(GTBlocks.RUBBER_SAPLING.asStack(), 5000, 500)
+.duration(600).EUt(GTValues.VA[GTValues.MV]).save(provider);
+GregoriusCosmoAddon.GREENHOUSE_RECIPES.recipeBuilder("greenhouse_rubber_tree_boosted")
+.notConsumable(GTBlocks.RUBBER_SAPLING.asItem())
+.inputItems(Items.BONE_MEAL, 4)
+.inputFluids(GTMaterials.Water.getFluid(1000))
+.outputItems(GTBlocks.RUBBER_LOG.asItem(), 32)
+.outputItems(GTItems.STICKY_RESIN.asItem(), 20)
+.outputItems(GTBlocks.RUBBER_SAPLING.asItem(), 2)
+.duration(300).EUt(GTValues.VA[GTValues.MV]).save(provider);
+// Ванильные культуры
+addCrop(provider, "wheat", Items.WHEAT_SEEDS, Items.WHEAT, 24);
+addCrop(provider, "carrot", Items.CARROT, Items.CARROT, 24);
+addCrop(provider, "potato", Items.POTATO, Items.POTATO, 24);
+addCrop(provider, "beetroot", Items.BEETROOT_SEEDS, Items.BEETROOT, 24);
+addCrop(provider, "sugar_cane", Items.SUGAR_CANE, Items.SUGAR_CANE, 24);
+addCrop(provider, "cactus", Items.CACTUS, Items.CACTUS, 24);
+addCrop(provider, "bamboo", Items.BAMBOO, Items.BAMBOO, 32);
+addCrop(provider, "nether_wart", Items.NETHER_WART, Items.NETHER_WART, 16);
+addCrop(provider, "pumpkin", Items.PUMPKIN_SEEDS, Items.PUMPKIN, 16);
+addCrop(provider, "melon", Items.MELON_SEEDS, Items.MELON, 16);
+addCrop(provider, "sweet_berries", Items.SWEET_BERRIES, Items.SWEET_BERRIES, 24);
+addCrop(provider, "glow_berries", Items.GLOW_BERRIES, Items.GLOW_BERRIES, 24);
+addCrop(provider, "cocoa", Items.COCOA_BEANS, Items.COCOA_BEANS, 24);
+addCrop(provider, "kelp", Items.KELP, Items.KELP, 32);
+}
+private static void addTree(RecipeOutput provider, String name, Item sapling, Item log, Item extra) {
+var b1 = GregoriusCosmoAddon.GREENHOUSE_RECIPES.recipeBuilder("greenhouse_tree_" + name)
+.notConsumable(sapling)
+.inputFluids(GTMaterials.Water.getFluid(1000))
+.outputItems(log, 16)
+.chancedOutput(sapling.getDefaultInstance(), 5000, 500)
+.duration(600).EUt(GTValues.VA[GTValues.MV]);
+if (extra != null) b1.chancedOutput(extra.getDefaultInstance(), 2500, 500);
+b1.save(provider);
+var b2 = GregoriusCosmoAddon.GREENHOUSE_RECIPES.recipeBuilder("greenhouse_tree_" + name + "_boosted")
+.notConsumable(sapling)
+.inputItems(Items.BONE_MEAL, 4)
+.inputFluids(GTMaterials.Water.getFluid(1000))
+.outputItems(log, 32)
+.outputItems(sapling, 2)
+.duration(300).EUt(GTValues.VA[GTValues.MV]);
+if (extra != null) b2.outputItems(extra, 4);
+b2.save(provider);
+}
+private static void addCrop(RecipeOutput provider, String name, Item seed, Item crop, int count) {
+GregoriusCosmoAddon.GREENHOUSE_RECIPES.recipeBuilder("greenhouse_crop_" + name)
+.notConsumable(seed)
+.inputFluids(GTMaterials.Water.getFluid(500))
+.outputItems(crop, count)
+.duration(400).EUt(GTValues.VA[GTValues.LV]).save(provider);
+GregoriusCosmoAddon.GREENHOUSE_RECIPES.recipeBuilder("greenhouse_crop_" + name + "_boosted")
+.notConsumable(seed)
+.inputItems(Items.BONE_MEAL, 2)
+.inputFluids(GTMaterials.Water.getFluid(500))
+.outputItems(crop, count * 2)
+.duration(200).EUt(GTValues.VA[GTValues.LV]).save(provider);
+}
 }
