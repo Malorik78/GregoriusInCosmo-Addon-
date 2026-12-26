@@ -32,9 +32,9 @@ public class GregoriusCosmoAddon implements IGTAddon {
         if (initialized) return;
         initialized = true;
 
-        GREENHOUSE_RECIPES = GTRecipeTypes.register("electric_greenhouse", GTRecipeTypes.MULTIBLOCK).setMaxIOSize(4, 6, 2, 2);
+        GREENHOUSE_RECIPES = GTRecipeTypes.register("greenhouse", GTRecipeTypes.MULTIBLOCK).setMaxIOSize(4, 6, 2, 2);
 
-        GREENHOUSE = REGISTRATE.multiblock("electric_greenhouse", WorkableElectricMultiblockMachine::new)
+        GREENHOUSE = REGISTRATE.multiblock("greenhouse", WorkableElectricMultiblockMachine::new)
                 .langValue("Electric Greenhouse")
                 .recipeTypes(GREENHOUSE_RECIPES)
                 .rotationState(RotationState.NON_Y_AXIS)

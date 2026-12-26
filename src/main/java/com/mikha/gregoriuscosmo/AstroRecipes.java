@@ -8,6 +8,10 @@ import com.gregtechceu.gtceu.data.item.GTItems;
 import com.gregtechceu.gtceu.data.material.GTMaterials;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Item;
+import com.gregtechceu.gtceu.data.tag.CustomTags;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.world.item.Items;
 
 public class AstroRecipes {
@@ -122,6 +126,19 @@ public class AstroRecipes {
                 .save(provider);
 
         initGreenhouseRecipes(provider);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GregoriusCosmoAddon.GREENHOUSE.asStack())
+                .pattern("PGP")
+                .pattern("SHS")
+                .pattern("CMC")
+                .define('P', GTItems.ELECTRIC_PUMP_HV.get())
+                .define('G', Items.GLOWSTONE)
+                .define('S', GTBlocks.CASING_TEMPERED_GLASS.get())
+                .define('H', com.gregtechceu.gtceu.data.machine.GTMachines.HULL[GTValues.HV].getItem())
+                .define('C', GTItems.CONVEYOR_MODULE_HV.get())
+                .define('M', CustomTags.HV_CIRCUITS)
+                .unlockedBy("has_hv_hull", InventoryChangeTrigger.TriggerInstance.hasItems(com.gregtechceu.gtceu.data.machine.GTMachines.HULL[GTValues.HV].getItem()))
+                .save(provider, "gic:craft_greenhouse_controller");
     }
 
     private static void initGreenhouseRecipes(RecipeOutput provider) {
