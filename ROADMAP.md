@@ -1,6 +1,6 @@
 # Gregorius in Cosmo (GiC) — Development Roadmap
 
-## Phase 1: Core Addon v1.1.0-alpha (Completed & Published)
+## Phase 1: Core Addon v1.1.1-alpha (Completed & Published)
 - Extended voltage tiers (UEV–OpV): alloys, superconductors, heating coils (12,600K–18,000K), tiered casings, and 2A/4A/16A/64A energy hatches.
 - 13 custom multiblocks including Fusion MK-IV/V, Mega Fusion MK-I/II/III, Space Elevator, Planetary Core Drill, Singularity Storage, and Quantum Energy Grid.
 - Full UHV-matched singleblock progression and proper inventory cable/wire/pipe rendering.
